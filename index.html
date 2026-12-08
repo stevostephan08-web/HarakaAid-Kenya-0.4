@@ -1,0 +1,3105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="png" href="img1.png">
+
+    <title> HarakaAid Kenya - Emergency Guide</title>
+
+    <style>
+        /* Basic website design */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f5f7;
+            color: #222;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Website header */
+        header {
+            background-color: #b30000;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        header h1 {
+            font-size: 35px;
+            margin-bottom: 10px;
+        }
+
+        /* Emergency call buttons */
+        .call-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .call-buttons a {
+            background-color: #ff2222;
+            color: white;
+            padding: 15px 25px;
+            border: 2px solid white;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .call-buttons a:hover {
+            background-color: darkred;
+        }
+
+        .hospital-btn {
+            display: inline-block;
+            background-color: #d71920;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .hospital-btn:hover {
+            background-color: #278a19;
+        }
+
+        .quiz-button {
+            display: inline-block;
+            background-color: #ff9900;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        /* Navigation menu */
+        nav {
+            background-color: #292929;
+            padding: 18px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            display: inline-block;
+            margin: 8px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ff5555;
+        }
+
+        /* Main topic sections */
+        section {
+            margin: 20px;
+        }
+
+        section h2 {
+            color: #b30000;
+        }
+
+        /* Expandable subtopics */
+        details {
+            background-color: white;
+            padding: 18px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+        }
+
+        summary {
+            font-size: 18px;
+            font-weight: bold;
+            color: #333;
+            cursor: pointer;
+        }
+
+        /* Green box for recommended actions */
+        .do-box {
+            background-color: #d9f5df;
+            border-left: 6px solid green;
+            padding: 15px;
+            margin-top: 18px;
+            border-radius: 6px;
+        }
+
+        /* Red box for dangerous actions */
+        .dont-box {
+            background-color: #ffe0e0;
+            border-left: 6px solid red;
+            padding: 15px;
+            margin-top: 15px;
+            border-radius: 6px;
+        }
+
+        /* Emergency information box */
+        .info-box {
+            background-color: #e2efff;
+            border-left: 6px solid #2874b8;
+            padding: 15px;
+            margin: 20px;
+            border-radius: 6px;
+        }
+
+        /* Footer design */
+        footer {
+            background-color: #292929;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 30px;
+        }
+
+        /* Make the website easier to use on phones */
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 27px;
+            }
+
+            section {
+                margin: 12px;
+            }
+
+            .call-buttons a {
+                font-size: 16px;
+                padding: 12px 16px;
+            }
+
+            nav a {
+                font-size: 14px;
+            }
+
+        }
+
+        /* Search Bar Styling */
+        .search-container {
+            background-color: #ffffff;
+            padding: 15px 20px;
+            border-bottom: 2px solid #ddd;
+            text-align: center;
+        }
+
+        .search-container input {
+            width: 100%;
+            max-width: 500px;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 2px solid #b30000;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+
+        .search-container input:focus {
+            outline: none;
+            box-shadow: 0 0 6px rgba(179, 0, 0, 0.4);
+        }
+
+        .language-options {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 15px;
+}
+
+.language-options button {
+    background: #292929;
+    color: white;
+    border: 2px solid white;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.language-options button:hover {
+    background: #278a19;
+}
+
+.language-options button:focus {
+    outline: 3px solid #ffcc00;
+}
+    </style>
+
+</head>
+
+<body>
+    <!-- ================================= -->
+    <!-- 1. WEBSITE HEADER -->
+    <!-- ================================= -->
+
+    <header>
+        
+        <a class="quiz-button" href="pages/quiz.html">📝 Take the 60-Question Safety Quiz</a>
+
+        <a href="pages/hospitals.html" class="hospital-btn">
+            🏥 Find Hospitals
+        </a>
+
+        <h1>HarakaAid Kenya</h1>
+
+        <p>Offline Emergency & First-Aid Guide</p>
+
+        <h3>Quick Help. Safer Lives.</h3>
+
+        <p>DO YOU NEED EMERGENCY HELP?</p>
+
+        <!-- Emergency calling links -->
+        <section class="call-buttons">
+
+            <a href="tel:999">CALL 999</a>
+
+            <a href="tel:112">CALL 112</a>
+
+            <a href="tel:1199">CALL 1199</a>
+            <a href="tel:1195">CALL 1195</a>
+            <a href="tel:116">CALL 116</a>
+
+        </section>
+
+        <p>999 - Police & Emergency Services</p>
+        <p>112 - National Emergency Number</p>
+        <p>1199 - Kenya Red Cross</p>
+        <p>1195 - National Gender-Based Violence Helpline</p>
+        <p>116 - National Child Helpline</p>
+
+    </header>
+
+
+    <!-- ================================= -->
+    <!-- 2. NAVIGATION -->
+    <!-- ================================= -->
+
+    <nav>
+
+        <a href="#floods">Floods</a>
+        <a href="#crash">Road Accidents</a>
+        <a href="#snakebite">Snakebite</a>
+        <a href="#fire">Fire Safety</a>
+        <a href="#hazards">Everyday Hazards</a>
+        <a href="#allergies">Allergies</a>
+        <a href="#minor">Minor Injuries</a>
+        <a href="#medical">Medical Emergencies</a>
+        <a href="#environment">Environmental Safety</a>
+        <a href="#animals">Animal Bites</a>
+        <a href="#breathing">Breathing</a>
+        <a href="#health">Public Health</a>
+        <a href="#protection">Gender & Child Safety</a>
+        <a href="#personal-safety">Personal Safety</a>
+        <a href="#computersafety">Computer Safety</a>
+
+
+    </nav>
+
+    <!-- ================================= -->
+    <!-- SEARCH BAR -->
+    <!-- ================================= -->
+    <search class="search-container">
+        <input type="search" id="guideSearch" placeholder="Search emergencies (e.g., Floods, Snakebite, Power Lines)..."
+            aria-label="Search emergency headings">
+    </search>
+
+
+    <!-- ================================= -->
+    <!-- GENERAL SAFETY MESSAGE -->
+    <!-- ================================= -->
+
+    <div class="info-box">
+
+        <strong>IMPORTANT SAFETY INFORMATION</strong>
+
+        <p>
+            Always check that an emergency scene is safe before helping.
+            Call emergency services when someone is in danger.
+            Do not perform procedures beyond your training.
+        </p>
+
+        <p>
+            This guide provides general educational information.
+            It does not replace professional medical care.
+        </p>
+
+    </div>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 1: FLOODS AND LANDSLIDES -->
+    <!-- ================================= -->
+
+    <section id="floods">
+
+        <h2>1. Flash Floods & Landslides</h2>
+
+        <p>Learn how to stay safe during floods and landslides.</p>
+
+        <details>
+
+            <summary>1.1 What to Do During Flash Floods</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move to higher ground immediately.</li>
+                    <li>Listen to official emergency warnings.</li>
+                    <li>Stay away from rivers and flooded areas.</li>
+                    <li>Help vulnerable people if it is safe.</li>
+                    <li>Call emergency services if someone is in danger.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Never walk through moving floodwater.</li>
+                    <li>Never drive through flooded roads.</li>
+                    <li>Do not play in floodwater.</li>
+                    <li>Do not return to flooded buildings until they are declared safe.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>1.2 Landslide Warning Signs</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Watch for cracks appearing in the ground.</li>
+                    <li>Look for leaning trees and unusual ground movement.</li>
+                    <li>Listen for unusual rumbling sounds near slopes.</li>
+                    <li>Move away from dangerous slopes.</li>
+                    <li>Follow evacuation instructions.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not stay near unstable hillsides.</li>
+                    <li>Do not ignore official warnings.</li>
+                    <li>Do not cross an active landslide area.</li>
+                    <li>Do not return until authorities say it is safe.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>1.3 Fallen Power Lines</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Stay far away from fallen electrical wires.</li>
+                    <li>Warn other people to keep away.</li>
+                    <li>Report the danger to emergency services.</li>
+                    <li>Keep away from flooded areas containing electrical wires.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Never touch fallen power lines.</li>
+                    <li>Do not touch anyone in contact with a live wire.</li>
+                    <li>Do not approach electrical equipment in floodwater.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 2: ROAD ACCIDENTS -->
+    <!-- ================================= -->
+
+    <section id="crash">
+
+        <h2>2. Road Accident Bystander Guide</h2>
+
+        <p>Learn how to assist accident victims safely.</p>
+
+        <details>
+
+            <summary>2.1 Securing the Accident Scene</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Check whether the accident area is safe.</li>
+                    <li>Call emergency services.</li>
+                    <li>Turn off the car ignition if safe.</li>
+                    <li>Place warning triangles only if safe.</li>
+                    <li>Give emergency responders the location.</li>
+                    <li>Keep people away from dangerous vehicles.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not enter moving traffic.</li>
+                    <li>Do not crowd around the accident.</li>
+                    <li>Do not approach vehicles that may catch fire.</li>
+                    <li>Do not put yourself in danger.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>2.2 Severe Bleeding</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Call an ambulance immediately.</li>
+                    <li>Wear protective gloves if available.</li>
+                    <li>Press firmly on the wound using a clean cloth or dressing.</li>
+                    <li>Keep applying pressure until help arrives.</li>
+                    <li>If blood passes through the dressing, add another dressing on top.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not repeatedly lift the cloth to check the wound.</li>
+                    <li>Do not remove deeply embedded objects.</li>
+                    <li>Do not delay emergency assistance.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>2.3 Neck and Spine Injuries</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Ask the injured person to remain still.</li>
+                    <li>Call emergency services.</li>
+                    <li>Support their head without forcing movement.</li>
+                    <li>Monitor their breathing.</li>
+                    <li>Wait for trained medical assistance.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not move someone with a suspected spine injury unless there is immediate danger.</li>
+                    <li>Do not twist their neck.</li>
+                    <li>Do not attempt to straighten their spine.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>2.4 Boda Boda Motorcycle Accidents</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Check whether the rider is breathing.</li>
+                    <li>Call emergency services.</li>
+                    <li>Keep the rider still.</li>
+                    <li>Leave the helmet in place and wait for trained help.</li>
+                    <li>If breathing is blocked, urgent trained airway assistance is needed.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not remove the helmet unnecessarily.</li>
+                    <li>Do not move the rider unless there is immediate danger.</li>
+                    <li>Do not attempt helmet removal without appropriate training unless essential to restore
+                        breathing.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+    <section id="personal-safety">
+        <h2>3. Personal Safety</h2>
+        <p>Practical steps to protect yourself, children, and your community from everyday dangers.</p>
+
+        <details class="searchable">
+            <summary>3.1 Child Protection</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Teach children their full name, parents' phone numbers, and home landmark.</li>
+                    <li>Listen calmly and believe a child who reports feeling unsafe or abused.</li>
+                    <li>Call <strong>116</strong> (National Child Helpline) or report to a Children's Officer or Police
+                        Child Protection Unit.</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not leave young children unsupervised near roads, open water, or strangers.</li>
+                    <li>Do not ignore signs of neglect, fear, or unexplained injuries.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="searchable">
+            <summary>3.2 Gender-Based Violence (GBV) Awareness</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Recognize that physical, emotional, sexual, and economic abuse are all forms of GBV.</li>
+                    <li>Call <strong>1195</strong> (National GBV Helpline) or <strong>999 / 112</strong> for immediate
+                        help and Police Gender Desk support.</li>
+                    <li>Support survivors with respect and connect them to medical care within 72 hours if assaulted.
+                    </li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not blame or shame someone experiencing violence.</li>
+                    <li>Do not confront a violent person if doing so puts you or the survivor in danger.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="searchable">
+            <summary>3.3 Online Safety and Cyberbullying</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Use strong, unique passwords and turn on two-factor authentication (2FA) on social and mobile
+                        money accounts.</li>
+                    <li>Block abusive accounts, take screenshots as evidence, and report cyberbullying or online
+                        threats.</li>
+                    <li>Keep personal photos, school details, and live locations private.</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not share M-Pesa PINs, OTP codes, or ID numbers with strangers online or by phone.</li>
+                    <li>Do not reply to bullies or forward harmful rumors and private images.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="searchable">
+            <summary>3.4 Road Safety</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Use pedestrian footbridges, zebra crossings, and look right, left, and right again before
+                        crossing.</li>
+                    <li>Always wear a seatbelt in vehicles and a fastened helmet with reflective gear on a boda boda.
+                    </li>
+                    <li>Walk facing oncoming traffic when there is no pavement.</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not use headphones or look at your phone while crossing busy roads.</li>
+                    <li>Do not board overloaded matatus or ride with an impaired driver.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="searchable">
+            <summary>3.5 Home Security</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Lock all doors, gates, and windows securely at night and before leaving the house.</li>
+                    <li>Keep outside security lights working and save neighbors' and local police contacts on speed
+                        dial.</li>
+                    <li>Verify visitors before opening the gate.</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not leave spare keys hidden under doormats or flowerpots outside.</li>
+                    <li>Do not advertise empty homes or travel plans publicly.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="searchable">
+            <summary>3.6 School Safety</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Report bullying, strangers on school grounds, or broken furniture and exposed wires to a teacher
+                        immediately.</li>
+                    <li>Follow school assembly rules and use designated safe routes when walking to and from school.
+                    </li>
+                    <li>Keep emergency parent contacts updated with the school office.</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not carry dangerous objects or banned substances to school.</li>
+                    <li>Do not leave the school compound without official permission.</li>
+                </ul>
+            </div>
+        </details>
+
+        <details class="searchable">
+            <summary>3.7 Fire Prevention</summary>
+            <div class="do-box">
+                <strong>DO THIS:</strong>
+                <ul>
+                    <li>Turn off gas cylinders at the regulator after cooking and keep rooms well ventilated.</li>
+                    <li>Unplug irons, heaters, and chargers when not in use, and keep matches or lighters away from
+                        children.</li>
+                    <li>Keep a bucket of sand, water, or a working fire extinguisher accessible at home.</li>
+                </ul>
+            </div>
+            <div class="dont-box">
+                <strong>DO NOT DO THIS:</strong>
+                <ul>
+                    <li>Do not leave cooking stoves, candles, or jikos unattended.</li>
+                    <li>Do not store petrol, paraffin, or flammable liquids near open flames.</li>
+                </ul>
+            </div>
+        </details>
+    </section>
+
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 3: SNAKEBITE AND POISONING -->
+    <!-- ================================= -->
+
+    <section id="snakebite">
+
+        <h2>3. Snakebite & Poisoning First Aid</h2>
+
+        <details>
+
+            <summary>3.1 Snakebite First Aid</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move away from the snake.</li>
+                    <li>Keep the victim calm and still.</li>
+                    <li>Keep the bitten limb still.</li>
+                    <li>Remove tight jewellery before swelling develops.</li>
+                    <li>Arrange immediate transport to a health facility.</li>
+                    <li>Remember what the snake looked like from a safe distance if possible.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Never apply a tight tourniquet.</li>
+                    <li>Never cut the bite.</li>
+                    <li>Never suck out venom.</li>
+                    <li>Do not apply chemicals or traditional remedies.</li>
+                    <li>Do not try to catch or kill the snake.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>3.2 Spitting Cobra Venom in the Eyes</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Immediately flush the eyes with plenty of clean running water.</li>
+                    <li>Continue flushing for 15–20 minutes.</li>
+                    <li>Keep the affected eye open gently while rinsing if possible.</li>
+                    <li>Seek urgent medical attention.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not rub the eyes.</li>
+                    <li>Do not put chemicals or home remedies into the eyes.</li>
+                    <li>Do not delay medical attention.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>3.3 Swallowed Poison and Chemicals</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move away from the poisonous substance.</li>
+                    <li>Seek immediate medical assistance.</li>
+                    <li>Keep the poison container or label for medical professionals.</li>
+                    <li>Tell medical professionals what was swallowed and when, if known.</li>
+                    <li>Follow professional instructions.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Never force someone to vomit after swallowing paraffin or poison.</li>
+                    <li>Do not give home remedies.</li>
+                    <li>Do not give food or drinks unless instructed by a medical professional.</li>
+                    <li>Do not delay medical attention.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 4: FIRE SAFETY -->
+    <!-- ================================= -->
+
+    <section id="fire">
+
+        <h2>4. Fire Safety & Evacuation</h2>
+
+        <details>
+
+            <summary>4.1 What to Do During a Fire</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Raise the alarm.</li>
+                    <li>Warn everyone nearby.</li>
+                    <li>Call emergency services.</li>
+                    <li>Leave through the nearest safe exit.</li>
+                    <li>Stay low if there is smoke.</li>
+                    <li>Move to a safe outdoor meeting point.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not use lifts during a fire.</li>
+                    <li>Do not return to a burning building.</li>
+                    <li>Do not hide in cupboards.</li>
+                    <li>Do not open a hot door.</li>
+                    <li>Do not waste time collecting belongings.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>4.2 Fire Evacuation at Home and School</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Know the emergency exits.</li>
+                    <li>Follow evacuation instructions.</li>
+                    <li>Walk quickly without pushing others.</li>
+                    <li>Go to the agreed assembly point.</li>
+                    <li>Tell responders if someone is missing.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not run or push people.</li>
+                    <li>Do not block emergency exits.</li>
+                    <li>Do not return for school bags or valuables.</li>
+                    <li>Do not re-enter until authorities say it is safe.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>4.3 Kitchen and Electrical Fires</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Raise the alarm.</li>
+                    <li>Evacuate if the fire is spreading.</li>
+                    <li>For a small cooking-oil fire, turn off the heat only if safe.</li>
+                    <li>Use an appropriate fire blanket or extinguisher only if trained and safe.</li>
+                    <li>Call emergency services.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Never pour water on burning cooking oil.</li>
+                    <li>Never use water on an electrical fire.</li>
+                    <li>Do not fight a large or spreading fire.</li>
+                    <li>Do not touch damaged electrical equipment.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 5: EVERYDAY HAZARDS -->
+    <!-- ================================= -->
+
+    <section id="hazards">
+
+        <h2>5. Everyday Hazard Prevention</h2>
+
+        <details>
+
+            <summary>5.1 Preventing Falls and Slips</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS</strong>
+
+                <ul>
+                    <li>Keep floors clean and dry.</li>
+                    <li>Use handrails on stairs.</li>
+                    <li>Wear suitable footwear.</li>
+                    <li>Keep walkways clear.</li>
+                    <li>Use proper lighting.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not run on wet floors.</li>
+                    <li>Do not climb unstable furniture.</li>
+                    <li>Do not leave objects on staircases.</li>
+                    <li>Do not ignore broken steps.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>5.2 Electrical Safety at Home</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS</strong>
+
+                <ul>
+                    <li>Keep electrical appliances away from water.</li>
+                    <li>Switch off appliances when not in use.</li>
+                    <li>Report damaged electrical sockets.</li>
+                    <li>Ask a qualified electrician to repair faults.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not touch appliances with wet hands.</li>
+                    <li>Do not overload extension sockets.</li>
+                    <li>Do not use damaged electrical cables.</li>
+                    <li>Do not attempt electrical repairs without training.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>5.3 Preventing Burns and Scalds</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Cool a burn under cool running water for 20 minutes.</li>
+                    <li>Remove nearby jewellery if it is not stuck.</li>
+                    <li>Cover loosely with a clean, non-fluffy dressing.</li>
+                    <li>Seek medical help for serious burns.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not apply ice directly.</li>
+                    <li>Do not apply toothpaste or butter.</li>
+                    <li>Do not burst blisters.</li>
+                    <li>Do not remove clothing stuck to the burn.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>5.4 Household Chemical Safety</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS</strong>
+
+                <ul>
+                    <li>Keep chemicals in their original labelled containers.</li>
+                    <li>Store chemicals away from children.</li>
+                    <li>Follow product instructions.</li>
+                    <li>Seek medical advice after accidental exposure.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Never mix household cleaning chemicals.</li>
+                    <li>Do not store chemicals in drinking bottles.</li>
+                    <li>Do not smell chemicals directly.</li>
+                    <li>Do not allow children to play with chemicals.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 6: ALLERGIES AND ASTHMA -->
+    <!-- ================================= -->
+
+    <section id="allergies">
+
+        <h2>6. Allergies & Asthma</h2>
+
+        <details>
+
+            <summary>6.1 Food Allergies</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Stop eating the suspected food.</li>
+                    <li>Move away from the suspected allergen.</li>
+                    <li>Watch for itching, rashes or swelling.</li>
+                    <li>Follow the person's allergy action plan.</li>
+                    <li>Seek medical advice if symptoms develop.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not eat more of the suspected food.</li>
+                    <li>Do not ignore swelling or breathing difficulties.</li>
+                    <li>Do not assume future reactions will be mild.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>6.2 Severe Allergic Reactions (Anaphylaxis)</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Call 999 or 112 immediately.</li>
+                    <li>Look for breathing difficulties, facial swelling or dizziness.</li>
+                    <li>Help the person use their prescribed adrenaline auto-injector according to their instructions.
+                    </li>
+                    <li>Help them remain in a safe position.</li>
+                    <li>Stay with them until help arrives.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not leave the person alone.</li>
+                    <li>Do not make them stand or walk.</li>
+                    <li>Do not delay emergency treatment.</li>
+                    <li>Do not rely on antihistamines instead of emergency treatment.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>6.3 Asthma Attacks</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Help the person sit upright.</li>
+                    <li>Help them use their prescribed reliever inhaler according to their action plan.</li>
+                    <li>Move them away from smoke and other triggers.</li>
+                    <li>Call emergency services if breathing is severely difficult or symptoms are not improving.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not make the person lie flat.</li>
+                    <li>Do not expose them to smoke.</li>
+                    <li>Do not delay emergency assistance.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 7: MINOR INJURIES -->
+    <!-- ================================= -->
+
+    <section id="minor">
+
+        <h2>7. Minor Injuries & Everyday First Aid</h2>
+
+        <details>
+
+            <summary>7.1 Small Cuts and Scratches</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Wash your hands before helping.</li>
+                    <li>Rinse the wound with clean running water.</li>
+                    <li>Apply gentle pressure if bleeding.</li>
+                    <li>Cover the wound with a clean dressing.</li>
+                    <li>Seek medical advice if infection develops.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not touch the wound with dirty hands.</li>
+                    <li>Do not use unclean materials.</li>
+                    <li>Do not ignore spreading redness or swelling.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>7.2 Nosebleeds</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Sit upright and lean slightly forward.</li>
+                    <li>Pinch the soft part of the nose continuously for 10–15 minutes.</li>
+                    <li>Breathe through the mouth.</li>
+                    <li>Seek medical help if bleeding is heavy or does not stop.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not tilt the head backwards.</li>
+                    <li>Do not deliberately swallow blood.</li>
+                    <li>Do not repeatedly release the nose to check bleeding.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>7.3 Bruises and Swelling</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Rest the affected area.</li>
+                    <li>Apply a cold pack wrapped in a towel for short periods.</li>
+                    <li>Elevate the area if comfortable.</li>
+                    <li>Seek medical help if pain or swelling is severe.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not apply ice directly to skin.</li>
+                    <li>Do not massage a badly injured area.</li>
+                    <li>Do not ignore severe pain or deformity.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>7.4 Sprains and Strains</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Stop the activity.</li>
+                    <li>Rest the injured area.</li>
+                    <li>Apply a wrapped cold pack.</li>
+                    <li>Seek medical assessment if movement is difficult or pain is severe.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not force the injured joint to move.</li>
+                    <li>Do not continue playing sports with a serious injury.</li>
+                    <li>Do not attempt to straighten a deformed joint.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>7.5 Minor Burns</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Cool the burn under cool running water for 20 minutes.</li>
+                    <li>Remove jewellery if it is not stuck.</li>
+                    <li>Cover loosely with a clean dressing.</li>
+                    <li>Seek medical attention for serious burns.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not apply ice directly.</li>
+                    <li>Do not apply toothpaste or butter.</li>
+                    <li>Do not burst blisters.</li>
+                    <li>Do not remove clothing stuck to the burn.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 8: MEDICAL EMERGENCIES -->
+    <!-- ================================= -->
+
+    <section id="medical">
+
+        <h2>8. Common Medical Emergencies</h2>
+
+        <details>
+
+            <summary>8.1 Fainting</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Help the person lie down if safe.</li>
+                    <li>Check whether they respond and breathe normally.</li>
+                    <li>Allow fresh air.</li>
+                    <li>Call emergency services if they do not recover quickly or have serious symptoms.</li>
+                    <li>Monitor their condition.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not force the person to stand.</li>
+                    <li>Do not give food or drinks while unconscious.</li>
+                    <li>Do not leave them unattended.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>8.2 Seizures</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move dangerous objects away.</li>
+                    <li>Protect the person's head with something soft.</li>
+                    <li>Record how long the seizure lasts.</li>
+                    <li>Stay nearby and monitor breathing.</li>
+                    <li>Call emergency services for a first seizure, a seizure lasting five minutes or longer, repeated
+                        seizures or breathing difficulties.</li>
+                    <li>When movements stop, check breathing.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not restrain the person.</li>
+                    <li>Never put anything inside their mouth.</li>
+                    <li>Do not give food or water during a seizure.</li>
+                    <li>Do not leave them alone.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>8.3 Stroke Warning Signs</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Check for a drooping face.</li>
+                    <li>Check whether one arm becomes weak.</li>
+                    <li>Listen for unclear or unusual speech.</li>
+                    <li>Call emergency services immediately.</li>
+                    <li>Record when symptoms first appeared.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not wait for symptoms to disappear.</li>
+                    <li>Do not give food or drinks.</li>
+                    <li>Do not let the person drive themselves.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>8.4 Chest Pain and Suspected Heart Attack</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Stop physical activity.</li>
+                    <li>Help the person rest in a comfortable position.</li>
+                    <li>Call emergency services immediately.</li>
+                    <li>Stay with the person.</li>
+                    <li>Monitor their breathing.</li>
+                    <li>Follow the emergency dispatcher's instructions.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not ignore unexplained chest pain.</li>
+                    <li>Do not make the person walk around.</li>
+                    <li>Do not delay calling for help.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 9: ENVIRONMENTAL SAFETY -->
+    <!-- ================================= -->
+
+    <section id="environment">
+
+        <h2>9. Environmental Emergencies</h2>
+
+        <details>
+
+            <summary>9.1 Heat Exhaustion and Heatstroke</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move the person to a cooler place.</li>
+                    <li>Remove unnecessary outer clothing.</li>
+                    <li>Cool the person using water and ventilation.</li>
+                    <li>Give cool water only if fully awake and able to swallow safely.</li>
+                    <li>Call emergency services for confusion, collapse or suspected heatstroke.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not leave the person in direct sunlight.</li>
+                    <li>Do not force drinks on an unconscious person.</li>
+                    <li>Do not delay emergency help for suspected heatstroke.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>9.2 Cold Exposure and Hypothermia</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move the person to a sheltered, warm place.</li>
+                    <li>Remove wet clothing if possible.</li>
+                    <li>Cover with dry blankets.</li>
+                    <li>Seek urgent medical help for suspected hypothermia.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not rub the person's skin.</li>
+                    <li>Do not use direct intense heat.</li>
+                    <li>Do not give drinks to someone who is unconscious.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>9.3 Drowning Emergencies</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Call emergency services.</li>
+                    <li>Get help from a trained lifeguard or rescuer.</li>
+                    <li>Once safely out of the water, check responsiveness and breathing.</li>
+                    <li>Follow emergency dispatcher instructions.</li>
+                    <li>Use CPR and an AED if trained or guided by a dispatcher.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not enter dangerous water for an untrained rescue.</li>
+                    <li>Do not delay emergency assistance.</li>
+                    <li>Do not assume someone is safe simply because they are out of the water.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 10: ANIMAL BITES AND STINGS -->
+    <!-- ================================= -->
+
+    <section id="animals">
+
+        <h2>10. Animal Bites & Insect Stings</h2>
+
+        <details>
+
+            <summary>10.1 Dog and Cat Bites</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move away from the animal.</li>
+                    <li>Wash the wound with soap and running water for about 15 minutes.</li>
+                    <li>Seek medical care promptly for rabies and tetanus assessment.</li>
+                    <li>Report the animal if possible without approaching it.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not ignore animal bites, even small ones.</li>
+                    <li>Do not apply traditional remedies.</li>
+                    <li>Do not approach an aggressive animal.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>10.2 Bee and Wasp Stings</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move away from the insects.</li>
+                    <li>Remove a visible bee sting carefully if possible.</li>
+                    <li>Apply a cold pack wrapped in cloth.</li>
+                    <li>Watch for signs of a severe allergic reaction.</li>
+                    <li>Call emergency services if breathing becomes difficult or the face or throat swells.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not scratch the affected area.</li>
+                    <li>Do not ignore breathing difficulties.</li>
+                    <li>Do not approach an active swarm.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 11: CHOKING AND BREATHING -->
+    <!-- ================================= -->
+
+    <section id="breathing">
+
+        <h2>11. Choking & Breathing Emergencies</h2>
+
+        <details>
+
+            <summary>11.1 Choking on Food or Objects</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Ask whether the person can speak, cough or breathe.</li>
+                    <li>Call emergency services if choking is severe.</li>
+                    <li>Get a trained first aider to provide age-appropriate choking assistance.</li>
+                    <li>Follow emergency dispatcher instructions.</li>
+                    <li>If the person becomes unresponsive, follow emergency CPR instructions.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not give food or water to someone who is choking.</li>
+                    <li>Do not perform blind finger sweeps inside the mouth.</li>
+                    <li>Do not delay emergency assistance.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>11.2 Severe Breathing Difficulties</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Call emergency services.</li>
+                    <li>Help the person sit in a comfortable position.</li>
+                    <li>Loosen tight clothing around the neck.</li>
+                    <li>Help with prescribed emergency medication if appropriate.</li>
+                    <li>Monitor breathing until help arrives.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not leave the person alone.</li>
+                    <li>Do not force food or drinks.</li>
+                    <li>Do not ignore severe breathing difficulties.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- TOPIC 12: PUBLIC HEALTH -->
+    <!-- ================================= -->
+
+    <section id="health">
+
+        <h2>12. Personal & Public Health Safety</h2>
+
+        <details>
+
+            <summary>12.1 Hand Hygiene</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS</strong>
+
+                <ul>
+                    <li>Wash hands using soap and clean running water.</li>
+                    <li>Wash before preparing food.</li>
+                    <li>Wash after using the toilet.</li>
+                    <li>Wash after handling rubbish.</li>
+                    <li>Use hand sanitiser when appropriate if soap and water are unavailable.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not prepare food with dirty hands.</li>
+                    <li>Do not share dirty towels.</li>
+                    <li>Do not ignore basic hygiene.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>12.2 Food Safety</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS</strong>
+
+                <ul>
+                    <li>Wash fruits and vegetables with safe water.</li>
+                    <li>Cook food thoroughly.</li>
+                    <li>Keep raw and cooked food separate.</li>
+                    <li>Store food at safe temperatures.</li>
+                    <li>Keep cooking surfaces clean.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not eat food that appears spoiled.</li>
+                    <li>Do not use unsafe drinking water.</li>
+                    <li>Do not leave cooked food exposed for long periods.</li>
+                    <li>Do not mix raw meat with ready-to-eat food.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+
+        <details>
+
+            <summary>12.3 Safe Drinking Water</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS</strong>
+
+                <ul>
+                    <li>Use water from a trusted safe source.</li>
+                    <li>Follow public health advice on treating drinking water.</li>
+                    <li>Store drinking water in clean, covered containers.</li>
+                    <li>Keep water containers clean.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not drink water from unknown contaminated sources.</li>
+                    <li>Do not use dirty storage containers.</li>
+                    <li>Do not assume clear-looking water is always safe.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- 13. FIRST AID KIT CHECKLIST -->
+    <!-- ================================= -->
+
+    <section id="firstaidkit">
+
+        <h2>13. Basic First-Aid Kit Checklist</h2>
+
+        <p>Items that can be included in a household first-aid kit.</p>
+
+        <details>
+
+            <summary>13.1 First-Aid Kit Supplies</summary>
+
+            <section class="do-box">
+
+                <strong>USEFUL ITEMS TO KEEP</strong>
+
+                <ul>
+                    <li>Disposable medical gloves.</li>
+                    <li>Sterile gauze pads.</li>
+                    <li>Adhesive bandages.</li>
+                    <li>Medical tape.</li>
+                    <li>Clean wound dressings.</li>
+                    <li>Bandages.</li>
+                    <li>Digital thermometer.</li>
+                    <li>Blunt-ended scissors.</li>
+                    <li>Safety pins.</li>
+                    <li>Emergency contact information.</li>
+                    <li>Personal prescribed emergency medication.</li>
+                    <li>First-aid instruction booklet.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>IMPORTANT WARNINGS</strong>
+
+                <ul>
+                    <li>Do not use expired supplies.</li>
+                    <li>Do not store medicines where children can reach them.</li>
+                    <li>Do not share used medical supplies.</li>
+                    <li>Do not use equipment you have not been trained to operate.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+    <section id="protection">
+
+        <h2>14. Gender & Child Safety Services</h2>
+
+        <p>Information about getting help and protecting people from abuse and danger.</p>
+
+        <details>
+
+            <summary>14.1 Gender-Based Violence (GBV) & Domestic Abuse</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>If you are in immediate danger, move to a safer place if possible.</li>
+                    <li>Call 1195 for the National Gender-Based Violence Helpline.</li>
+                    <li>Call 999 or 112 if urgent police assistance is needed.</li>
+                    <li>Speak to a trusted person who can help you stay safe.</li>
+                    <li>You can report the incident at a police station and ask for the Police Gender Desk.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not confront an abusive person if doing so could put you in danger.</li>
+                    <li>Do not blame someone experiencing abuse.</li>
+                    <li>Do not force a survivor to share their story publicly.</li>
+                    <li>Do not ignore threats or repeated violence.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+        <details>
+
+            <summary>14.2 Sexual Assault & Immediate Medical Help</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Move to a safe place and seek help from a trusted person.</li>
+                    <li>Go to the nearest hospital as soon as possible.</li>
+                    <li>Ask medical professionals about HIV prevention medicine called PEP, which must be started as
+                        soon as possible and within 72 hours.</li>
+                    <li>Ask about treatment for injuries, infections, pregnancy prevention and emotional support.</li>
+                    <li>If possible, avoid bathing or washing clothes before the medical examination.</li>
+                    <li>You should still seek medical care even if you have already bathed or changed clothes.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not delay going to hospital.</li>
+                    <li>Do not blame yourself or the survivor.</li>
+                    <li>Do not throw away clothes that may be needed for an examination.</li>
+                    <li>Do not allow fear or embarrassment to stop you from asking for help.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+        <details>
+
+            <summary>14.3 Child Abuse, Neglect & Danger</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Call 116 for the free National Child Helpline, available 24 hours a day.</li>
+                    <li>Move the child to a safe place if possible.</li>
+                    <li>Tell a trusted adult, such as a safe family member or teacher.</li>
+                    <li>Contact a Children's Officer for child protection assistance.</li>
+                    <li>Report immediate danger to the Police Child Protection Unit or nearest police station.</li>
+                    <li>Listen calmly and take the child's concerns seriously.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not blame or punish a child for reporting abuse.</li>
+                    <li>Do not ignore signs of neglect or exploitation.</li>
+                    <li>Do not confront a suspected abuser if it could create more danger.</li>
+                    <li>Do not promise to keep a dangerous situation secret.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+        <details>
+
+            <summary>14.4 Missing or Lost Child</summary>
+
+            <section class="do-box">
+
+                <strong>DO THIS IMMEDIATELY</strong>
+
+                <ul>
+                    <li>Report the missing child immediately at the nearest police station.</li>
+                    <li>Call 116 for help and child protection support.</li>
+                    <li>Share a recent photograph and the child's description with the authorities.</li>
+                    <li>Check nearby safe places with trusted adults.</li>
+                    <li>Give the police information about where and when the child was last seen.</li>
+                    <li>Keep your phone available for calls from the authorities.</li>
+                </ul>
+
+            </section>
+
+            <section class="dont-box">
+
+                <strong>DO NOT DO THIS</strong>
+
+                <ul>
+                    <li>Do not wait 24 hours before reporting a missing child.</li>
+                    <li>Do not search dangerous places alone.</li>
+                    <li>Do not share private information about the child publicly without considering their safety.</li>
+                    <li>Do not ignore information from people who may have seen the child.</li>
+                </ul>
+
+            </section>
+
+        </details>
+
+    </section>
+
+
+    <section id="computersafety">
+
+        <h2>15. Computer & Digital Safety</h2>
+
+        <p>Learn how to protect your computer, personal information and yourself when using technology.</p>
+
+        <details>
+            <summary>15.1 Computer Hardware Safety</summary>
+
+            <section class="do-box">
+                <strong>DO THIS</strong>
+                <ul>
+                    <li>Keep computers in clean and well-ventilated areas.</li>
+                    <li>Keep liquids away from computers and keyboards.</li>
+                    <li>Use the correct power cables and chargers.</li>
+                    <li>Keep computer ventilation openings clear.</li>
+                    <li>Switch off equipment before cleaning it.</li>
+                    <li>Keep cables organised to prevent tripping.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>DO NOT DO THIS</strong>
+                <ul>
+                    <li>Do not touch electrical equipment with wet hands.</li>
+                    <li>Do not overload electrical sockets.</li>
+                    <li>Do not insert objects into computer openings.</li>
+                    <li>Do not use damaged power cables.</li>
+                    <li>Do not block cooling fans.</li>
+                </ul>
+            </section>
+        </details>
+
+        <details>
+            <summary>15.2 Internet & Online Safety</summary>
+
+            <section class="do-box">
+                <strong>DO THIS</strong>
+                <ul>
+                    <li>Use strong and unique passwords.</li>
+                    <li>Enable two-factor authentication.</li>
+                    <li>Visit trusted websites.</li>
+                    <li>Check website addresses before entering information.</li>
+                    <li>Keep your browser updated.</li>
+                    <li>Think carefully before sharing personal information online.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>DO NOT DO THIS</strong>
+                <ul>
+                    <li>Do not share passwords with strangers.</li>
+                    <li>Do not click suspicious links.</li>
+                    <li>Do not download unknown files.</li>
+                    <li>Do not share your home address publicly.</li>
+                    <li>Do not trust every message you receive online.</li>
+                </ul>
+            </section>
+        </details>
+
+        <details>
+            <summary>15.3 Viruses, Malware & Computer Protection</summary>
+
+            <section class="do-box">
+                <strong>DO THIS</strong>
+                <ul>
+                    <li>Install trusted security software.</li>
+                    <li>Keep your operating system updated.</li>
+                    <li>Scan suspicious downloaded files.</li>
+                    <li>Back up important files regularly.</li>
+                    <li>Use trusted software download sources.</li>
+                    <li>Report unusual computer behaviour to a trusted technician.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>DO NOT DO THIS</strong>
+                <ul>
+                    <li>Do not open unexpected attachments.</li>
+                    <li>Do not install pirated software.</li>
+                    <li>Do not ignore security warnings.</li>
+                    <li>Do not connect unknown USB devices.</li>
+                    <li>Do not disable security protection without a good reason.</li>
+                </ul>
+            </section>
+        </details>
+
+        <details>
+            <summary>15.4 Cyberbullying & Online Harassment</summary>
+
+            <section class="do-box">
+                <strong>WHAT TO DO</strong>
+                <ul>
+                    <li>Block accounts that harass or threaten you.</li>
+                    <li>Report abusive behaviour to the platform.</li>
+                    <li>Save relevant evidence safely.</li>
+                    <li>Tell a trusted adult, teacher or guardian.</li>
+                    <li>Seek help if you feel threatened.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>AVOID THIS</strong>
+                <ul>
+                    <li>Do not respond to online threats with threats.</li>
+                    <li>Do not share private conversations publicly.</li>
+                    <li>Do not meet online strangers alone.</li>
+                    <li>Do not blame yourself for being harassed.</li>
+                </ul>
+            </section>
+        </details>
+
+        <details>
+            <summary>15.5 Data Privacy & Identity Protection</summary>
+
+            <section class="do-box">
+                <strong>DO THIS</strong>
+                <ul>
+                    <li>Log out after using shared computers.</li>
+                    <li>Lock your computer when leaving it.</li>
+                    <li>Use privacy settings on social media.</li>
+                    <li>Keep personal documents secure.</li>
+                    <li>Use secure connections when handling sensitive information.</li>
+                    <li>Review app permissions regularly.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>DO NOT DO THIS</strong>
+                <ul>
+                    <li>Do not share verification codes.</li>
+                    <li>Do not save passwords on public computers.</li>
+                    <li>Do not share identity documents with unknown people.</li>
+                    <li>Do not leave accounts logged in on shared devices.</li>
+                </ul>
+            </section>
+        </details>
+
+        <details>
+            <summary>15.6 Computer Ergonomics & Health</summary>
+
+            <section class="do-box">
+                <strong>DO THIS</strong>
+                <ul>
+                    <li>Sit in a comfortable position.</li>
+                    <li>Keep your screen at a comfortable viewing distance.</li>
+                    <li>Take regular breaks from the screen.</li>
+                    <li>Adjust screen brightness to comfortable levels.</li>
+                    <li>Stretch gently during breaks.</li>
+                    <li>Use suitable lighting while working.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>DO NOT DO THIS</strong>
+                <ul>
+                    <li>Do not sit in one position for too long.</li>
+                    <li>Do not ignore eye discomfort.</li>
+                    <li>Do not use computers in uncomfortable positions for long periods.</li>
+                </ul>
+            </section>
+        </details>
+
+        <details>
+            <summary>15.7 What to Do During a Computer Emergency</summary>
+
+            <section class="do-box">
+                <strong>TAKE THESE STEPS</strong>
+                <ul>
+                    <li>If you notice smoke or burning smells, move away from the equipment.</li>
+                    <li>Warn people nearby.</li>
+                    <li>If there is an electrical fire, do not use water.</li>
+                    <li>Do not touch exposed electrical wires.</li>
+                    <li>Get help from a qualified electrician or emergency responder.</li>
+                    <li>If an account is compromised, change its password using a trusted device.</li>
+                    <li>Contact your bank immediately if financial information may have been exposed.</li>
+                </ul>
+            </section>
+
+            <section class="dont-box">
+                <strong>IMPORTANT WARNINGS</strong>
+                <ul>
+                    <li>Do not attempt to repair live electrical equipment.</li>
+                    <li>Do not touch someone receiving an electric shock until the power source is safely disconnected.
+                    </li>
+                    <li>Do not ignore signs of overheating or electrical damage.</li>
+                </ul>
+            </section>
+        </details>
+
+    </section>
+
+
+    <!-- ================================= -->
+    <!-- 14. WEBSITE FOOTER -->
+    <!-- ================================= -->
+
+    <footer>
+
+        <h2>HarakaAid Kenya</h2>
+
+        <h3>Quick Help. Safer Lives.</h3>
+
+        <p>Helping communities respond to emergencies.</p>
+
+        <p>Emergency Numbers: 999 | 112 | 1199</p>
+
+        <p>Stay Alert. Stay Safe. Save Lives.</p>
+
+        <p>
+            This guide is for educational purposes.
+            Always seek professional medical assistance.
+        </p>
+
+        <p>© 2026 HarakaAid Kenya</p>
+
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const searchInput = document.getElementById('guideSearch');
+            if (!searchInput) return;
+
+            // Create a live status message right under the search box
+            const statusMsg = document.createElement('p');
+            statusMsg.style.margin = '8px 0 0 0';
+            statusMsg.style.fontWeight = 'bold';
+            statusMsg.style.color = '#b30000';
+            searchInput.parentElement.appendChild(statusMsg);
+
+            // Find ALL sections anywhere on the page that have an <h2> heading
+            const topicSections = Array.from(document.querySelectorAll('section')).filter(
+                sec => sec.querySelector('h2') !== null
+            );
+
+            searchInput.addEventListener('input', function () {
+                const query = this.value.toLowerCase().trim();
+                let matchCount = 0;
+
+                topicSections.forEach(section => {
+                    const mainHeading = section.querySelector('h2');
+                    const mainMatches = mainHeading && mainHeading.textContent.toLowerCase().includes(query);
+
+                    const detailsList = section.querySelectorAll('details');
+                    let anySubtopicMatches = false;
+
+                    detailsList.forEach(detail => {
+                        const subHeading = detail.querySelector('summary');
+                        const subMatches = subHeading && subHeading.textContent.toLowerCase().includes(query);
+
+                        if (query === '' || mainMatches || subMatches) {
+                            detail.style.display = '';
+                            detail.open = (query !== '' && subMatches);
+                            if (subMatches) anySubtopicMatches = true;
+                        } else {
+                            detail.style.display = 'none';
+                            detail.open = false;
+                        }
+                    });
+
+                    if (query === '' || mainMatches || anySubtopicMatches) {
+                        section.style.display = '';
+                        if (query !== '') matchCount++;
+                    } else {
+                        section.style.display = 'none';
+                    }
+                });
+
+                // Show feedback below the search bar
+                if (query === '') {
+                    statusMsg.textContent = '';
+                } else if (matchCount === 0) {
+                    statusMsg.textContent = 'No emergency headings matched "' + this.value + '".';
+                } else {
+                    statusMsg.textContent = 'Found ' + matchCount + ' matching section(s).';
+                }
+            });
+        });
+    </script>
+
+    <script>
+var translations = {
+    "HarakaAid Kenya": "HarakaAid Kenya",
+    "Offline Emergency & First-Aid Guide": "Mwongozo wa Dharura na Huduma ya Kwanza Bila Mtandao",
+    "Quick Help. Safer Lives.": "Msaada wa Haraka. Maisha Salama.",
+    "DO YOU NEED EMERGENCY HELP?": "JE, UNAHITAJI MSAADA WA DHARURA?",
+    "IMPORTANT SAFETY INFORMATION": "TAARIFA MUHIMU ZA USALAMA",
+    "Always check that an emergency scene is safe before helping. Call emergency services when someone is in danger. Do not perform procedures beyond your training.": "Hakikisha eneo la tukio ni salama kabla ya kutoa msaada. Piga simu kwa huduma za dharura mtu anapokuwa hatarini. Usifanye taratibu ambazo hujafundishwa.",
+    "This guide provides general educational information. It does not replace professional medical care.": "Mwongozo huu unatoa taarifa za jumla za elimu. Hauwezi kuchukua nafasi ya huduma ya kitaalamu ya matibabu.",
+    "Floods": "Mafuriko",
+    "Road Accidents": "Ajali za Barabarani",
+    "Snakebite": "Kuumwa na Nyoka",
+    "Fire Safety": "Usalama wa Moto",
+    "Everyday Hazards": "Hatari za Kila Siku",
+    "Allergies": "Mzio",
+    "Minor Injuries": "Majeraha Madogo",
+    "Medical Emergencies": "Dharura za Kimatibabu",
+    "Environmental Safety": "Usalama wa Mazingira",
+    "Animal Bites": "Kuumwa na Wanyama",
+    "Breathing": "Kupumua",
+    "Public Health": "Afya ya Umma",
+    "Gender & Child Safety": "Usalama wa Jinsia na Watoto",
+    "Personal Safety": "Usalama Binafsi",
+    "Computer Safety": "Usalama wa Kompyuta",
+    "CALL 999": "PIGA 999",
+    "CALL 112": "PIGA 112",
+    "CALL 1199": "PIGA 1199",
+    "CALL 1195": "PIGA 1195",
+    "CALL 116": "PIGA 116",
+    "999 - Police & Emergency Services": "999 - Polisi na Huduma za Dharura",
+    "112 - National Emergency Number": "112 - Nambari ya Kitaifa ya Dharura",
+    "1199 - Kenya Red Cross": "1199 - Shirika la Msalaba Mwekundu Kenya",
+    "1195 - National Gender-Based Violence Helpline": "1195 - Nambari ya Msaada wa Ukatili wa Kijinsia",
+    "116 - National Child Helpline": "116 - Nambari ya Msaada kwa Watoto",
+    "Search emergencies (e.g., Floods, Snakebite, Power Lines)...": "Tafuta dharura (kwa mfano, Mafuriko, Kuumwa na Nyoka, Nyaya za Umeme)...",
+    "Search emergency headings": "Tafuta vichwa vya dharura",
+    "Find Hospitals": "Tafuta Hospitali",
+    "📝 Take the 60-Question Safety Quiz": "📝 Fanya Jaribio la Usalama la Maswali 60",
+    "Helping communities respond to emergencies.": "Kusaidia jamii kukabiliana na dharura.",
+    "Stay Alert. Stay Safe. Save Lives.": "Kuwa Makini. Kuwa Salama. Okoa Maisha.",
+    "This guide is for educational purposes. Always seek professional medical assistance.": "Mwongozo huu ni kwa madhumuni ya elimu. Daima tafuta msaada wa kitaalamu wa matibabu.",
+    "DO THIS IMMEDIATELY": "FANYA HAYA MARA MOJA",
+    "DO THIS": "FANYA HAYA",
+    "DO NOT DO THIS": "USIFANYE HAYA",
+    "WHAT TO DO": "CHA KUFANYA",
+    "AVOID THIS": "EPUKA HAYA",
+    "IMPORTANT WARNINGS": "ONYO MUHIMU",
+    "USEFUL ITEMS TO KEEP": "VITU MUHIMU VYA KUHIFADHI",
+    "TAKE THESE STEPS": "CHUKUA HATUA HIZI",
+
+    "1. Flash Floods & Landslides": "1. Mafuriko ya Ghafla na Maporomoko ya Ardhi",
+    "Learn how to stay safe during floods and landslides.": "Jifunze jinsi ya kuwa salama wakati wa mafuriko na maporomoko ya ardhi.",
+    "1.1 What to Do During Flash Floods": "1.1 Cha Kufanya Wakati wa Mafuriko ya Ghafla",
+    "1.2 Landslide Warning Signs": "1.2 Dalili za Onyo la Maporomoko ya Ardhi",
+    "1.3 Fallen Power Lines": "1.3 Nyaya za Umeme Zilizoanguka",
+
+    "Move to higher ground immediately.": "Nenda kwenye eneo la juu mara moja.",
+    "Listen to official emergency warnings.": "Sikiliza matangazo rasmi ya tahadhari za dharura.",
+    "Stay away from rivers and flooded areas.": "Kaa mbali na mito na maeneo yaliyofurika.",
+    "Help vulnerable people if it is safe.": "Wasaidie watu walio katika hatari ikiwa ni salama kufanya hivyo.",
+    "Call emergency services if someone is in danger.": "Piga simu kwa huduma za dharura ikiwa mtu yuko hatarini.",
+    "Never walk through moving floodwater.": "Usitembee kamwe kwenye maji ya mafuriko yanayotiririka.",
+    "Never drive through flooded roads.": "Usiendeshe gari kwenye barabara zilizofurika.",
+    "Do not play in floodwater.": "Usicheze kwenye maji ya mafuriko.",
+    "Do not return to flooded buildings until they are declared safe.": "Usirudi kwenye majengo yaliyofurika hadi yatangazwe kuwa salama.",
+    "Watch for cracks appearing in the ground.": "Angalia nyufa zinazoonekana ardhini.",
+    "Look for leaning trees and unusual ground movement.": "Angalia miti inayoinama na mienendo isiyo ya kawaida ya ardhi.",
+    "Listen for unusual rumbling sounds near slopes.": "Sikiliza sauti zisizo za kawaida za ngurumo karibu na miteremko.",
+    "Move away from dangerous slopes.": "Ondoka kwenye miteremko hatari.",
+    "Follow evacuation instructions.": "Fuata maagizo ya kuhama eneo.",
+    "Do not stay near unstable hillsides.": "Usikae karibu na vilima visivyo imara.",
+    "Do not ignore official warnings.": "Usipuuze maonyo rasmi.",
+    "Do not cross an active landslide area.": "Usivuke eneo ambalo maporomoko ya ardhi yanaendelea.",
+    "Do not return until authorities say it is safe.": "Usirudi hadi mamlaka zitangaze kuwa ni salama.",
+    "Stay far away from fallen electrical wires.": "Kaa mbali sana na nyaya za umeme zilizoanguka.",
+    "Warn other people to keep away.": "Waonye watu wengine wakae mbali.",
+    "Report the danger to emergency services.": "Ripoti hatari hiyo kwa huduma za dharura.",
+    "Keep away from flooded areas containing electrical wires.": "Kaa mbali na maeneo yaliyofurika yenye nyaya za umeme.",
+    "Never touch fallen power lines.": "Usiguse kamwe nyaya za umeme zilizoanguka.",
+    "Do not touch anyone in contact with a live wire.": "Usimguse mtu anayegusana na waya wa umeme ulio hai.",
+    "Do not approach electrical equipment in floodwater.": "Usikaribie vifaa vya umeme vilivyo ndani ya maji ya mafuriko.",
+
+    "2. Road Accident Bystander Guide": "2. Mwongozo wa Mshuhudiaji wa Ajali za Barabarani",
+    "Learn how to assist accident victims safely.": "Jifunze jinsi ya kuwasaidia waathiriwa wa ajali kwa usalama.",
+    "2.1 Securing the Accident Scene": "2.1 Kuhakikisha Eneo la Ajali Ni Salama",
+    "2.2 Severe Bleeding": "2.2 Kutokwa na Damu Nyingi",
+    "2.3 Neck and Spine Injuries": "2.3 Majeraha ya Shingo na Mgongo",
+    "2.4 Boda Boda Motorcycle Accidents": "2.4 Ajali za Pikipiki za Boda Boda",
+    "Check whether the accident area is safe.": "Angalia ikiwa eneo la ajali ni salama.",
+    "Call emergency services.": "Piga simu kwa huduma za dharura.",
+    "Turn off the car ignition if safe.": "Zima injini ya gari ikiwa ni salama.",
+    "Place warning triangles only if safe.": "Weka alama za tahadhari ikiwa tu ni salama.",
+    "Give emergency responders the location.": "Wajulishe wahudumu wa dharura mahali ajali ilipotokea.",
+    "Keep people away from dangerous vehicles.": "Zuia watu kukaribia magari hatari.",
+    "Do not enter moving traffic.": "Usiingie kwenye barabara yenye magari yanayotembea.",
+    "Do not crowd around the accident.": "Usijikusanye karibu na eneo la ajali.",
+    "Do not approach vehicles that may catch fire.": "Usikaribie magari yanayoweza kushika moto.",
+    "Do not put yourself in danger.": "Usijiweke mwenyewe hatarini.",
+    "Call an ambulance immediately.": "Piga simu ya ambulensi mara moja.",
+    "Wear protective gloves if available.": "Vaa glavu za kujikinga ikiwa zinapatikana.",
+    "Press firmly on the wound using a clean cloth or dressing.": "Bonyeza jeraha kwa nguvu kwa kutumia kitambaa safi au bandeji.",
+    "Keep applying pressure until help arrives.": "Endelea kuweka shinikizo hadi msaada ufike.",
+    "If blood passes through the dressing, add another dressing on top.": "Ikiwa damu inapita kwenye bandeji, ongeza bandeji nyingine juu yake.",
+    "Do not repeatedly lift the cloth to check the wound.": "Usiondoe kitambaa mara kwa mara ili kuangalia jeraha.",
+    "Do not remove deeply embedded objects.": "Usiondoe vitu vilivyoingia ndani ya jeraha.",
+    "Do not delay emergency assistance.": "Usicheleweshe msaada wa dharura.",
+    "Ask the injured person to remain still.": "Mwambie aliyejeruhiwa abaki bila kusogea.",
+    "Support their head without forcing movement.": "Shikilia kichwa chake bila kulazimisha kusogea.",
+    "Monitor their breathing.": "Fuatilia jinsi anavyopumua.",
+    "Wait for trained medical assistance.": "Subiri msaada wa wahudumu wa afya waliofunzwa.",
+    "Do not twist their neck.": "Usizungushe shingo yake.",
+    "Do not attempt to straighten their spine.": "Usijaribu kunyoosha mgongo wake.",
+    "Check whether the rider is breathing.": "Angalia ikiwa dereva anapumua.",
+    "Keep the rider still.": "Mzuie dereva asisogee.",
+    "Leave the helmet in place and wait for trained help.": "Acha kofia ya kinga ikiwa kichwani na usubiri msaada wa waliofunzwa.",
+    "Do not remove the helmet unnecessarily.": "Usiondoe kofia ya kinga bila sababu.",
+    "Do not move the rider unless there is immediate danger.": "Usimsogeze dereva isipokuwa kuna hatari ya haraka.",
+
+    "3. Personal Safety": "3. Usalama Binafsi",
+    "Practical steps to protect yourself, children, and your community from everyday dangers.": "Hatua za vitendo za kujilinda, kuwalinda watoto na jamii yako dhidi ya hatari za kila siku.",
+    "3.1 Child Protection": "3.1 Ulinzi wa Watoto",
+    "3.2 Gender-Based Violence (GBV) Awareness": "3.2 Uelewa kuhusu Ukatili wa Kijinsia",
+    "3.3 Online Safety and Cyberbullying": "3.3 Usalama Mtandaoni na Unyanyasaji wa Mtandaoni",
+    "3.4 Road Safety": "3.4 Usalama Barabarani",
+    "3.5 Home Security": "3.5 Usalama wa Nyumbani",
+    "3.6 School Safety": "3.6 Usalama Shuleni",
+    "3.7 Fire Prevention": "3.7 Kuzuia Moto",
+    "Teach children their full name, parents' phone numbers, and home landmark.": "Wafundishe watoto majina yao kamili, nambari za simu za wazazi na alama muhimu ya mahali wanapoishi.",
+    "Listen calmly and believe a child who reports feeling unsafe or abused.": "Sikiliza kwa utulivu na umwamini mtoto anaporipoti kuwa hajisikii salama au amenyanyaswa.",
+    "Call 116 (National Child Helpline) or report to a Children's Officer or Police Child Protection Unit.": "Piga 116 (Nambari ya Msaada kwa Watoto) au ripoti kwa Afisa wa Watoto au Kitengo cha Polisi cha Ulinzi wa Watoto.",
+    "Do not leave young children unsupervised near roads, open water, or strangers.": "Usiwaache watoto wadogo bila uangalizi karibu na barabara, maji wazi au watu wasiowajua.",
+    "Do not ignore signs of neglect, fear, or unexplained injuries.": "Usipuuze dalili za kutelekezwa, hofu au majeraha yasiyoeleweka.",
+    "Recognize that physical, emotional, sexual, and economic abuse are all forms of GBV.": "Tambua kuwa ukatili wa kimwili, kihisia, kingono na kiuchumi yote ni aina za ukatili wa kijinsia.",
+    "Support survivors with respect and connect them to medical care within 72 hours if assaulted.": "Wasaidie waathiriwa kwa heshima na waunganishe na huduma za afya ndani ya saa 72 ikiwa wameshambuliwa.",
+    "Do not blame or shame someone experiencing violence.": "Usimlaumu wala kumwaibisha mtu anayepitia ukatili.",
+    "Do not confront a violent person if doing so puts you or the survivor in danger.": "Usimkabili mtu mwenye vurugu ikiwa kufanya hivyo kutakuweka wewe au mwathiriwa hatarini.",
+    "Use strong, unique passwords and turn on two-factor authentication (2FA) on social and mobile money accounts.": "Tumia nywila imara na za kipekee, na washa uthibitishaji wa hatua mbili (2FA) kwenye akaunti za mitandao ya kijamii na pesa za simu.",
+    "Block abusive accounts, take screenshots as evidence, and report cyberbullying or online threats.": "Zuia akaunti zinazokunyanyasa, hifadhi picha za skrini kama ushahidi na ripoti unyanyasaji au vitisho vya mtandaoni.",
+    "Keep personal photos, school details, and live locations private.": "Weka picha binafsi, taarifa za shule na mahali ulipo kwa wakati huo kuwa siri.",
+    "Do not share M-Pesa PINs, OTP codes, or ID numbers with strangers online or by phone.": "Usishiriki PIN ya M-Pesa, misimbo ya OTP au nambari za kitambulisho na watu usiowajua mtandaoni au kwa simu.",
+    "Do not reply to bullies or forward harmful rumors and private images.": "Usiwajibu wanaokunyanyasa wala kusambaza uvumi wenye madhara au picha za faragha.",
+    "Use pedestrian footbridges, zebra crossings, and look right, left, and right again before crossing.": "Tumia madaraja ya watembea kwa miguu na vivuko maalumu. Angalia kulia, kushoto na kulia tena kabla ya kuvuka.",
+    "Always wear a seatbelt in vehicles and a fastened helmet with reflective gear on a boda boda.": "Vaa mkanda wa usalama ndani ya gari na kofia ya kinga iliyofungwa pamoja na mavazi ya kuakisi mwanga unapotumia boda boda.",
+    "Walk facing oncoming traffic when there is no pavement.": "Tembea ukielekea magari yanayokuja ikiwa hakuna njia ya watembea kwa miguu.",
+    "Do not use headphones or look at your phone while crossing busy roads.": "Usitumie vipokea sauti wala kutazama simu unapovuka barabara yenye magari mengi.",
+    "Do not board overloaded matatus or ride with an impaired driver.": "Usipande matatu iliyojaa kupita kiasi wala kusafiri na dereva ambaye hana uwezo wa kuendesha salama.",
+    "Lock all doors, gates, and windows securely at night and before leaving the house.": "Funga milango, mageti na madirisha vizuri usiku na kabla ya kuondoka nyumbani.",
+    "Keep outside security lights working and save neighbors' and local police contacts on speed dial.": "Hakikisha taa za nje zinafanya kazi na hifadhi nambari za majirani na polisi wa eneo lako.",
+    "Verify visitors before opening the gate.": "Thibitisha wageni kabla ya kuwafungulia geti.",
+    "Do not leave spare keys hidden under doormats or flowerpots outside.": "Usifiche funguo za ziada chini ya mikeka ya mlangoni au vyungu vya maua nje.",
+    "Do not advertise empty homes or travel plans publicly.": "Usitangaze hadharani kuwa nyumba haina watu au mipango yako ya safari.",
+    "Report bullying, strangers on school grounds, or broken furniture and exposed wires to a teacher immediately.": "Ripoti unyanyasaji, wageni wasiojulikana shuleni, samani zilizovunjika au nyaya zilizo wazi kwa mwalimu mara moja.",
+    "Follow school assembly rules and use designated safe routes when walking to and from school.": "Fuata kanuni za mikusanyiko ya shule na tumia njia salama zilizotengwa unapotembea kwenda na kutoka shuleni.",
+    "Keep emergency parent contacts updated with the school office.": "Hakikisha shule ina nambari za dharura za wazazi zilizo sahihi.",
+    "Do not carry dangerous objects or banned substances to school.": "Usipeleke vitu hatari au vitu vilivyopigwa marufuku shuleni.",
+    "Do not leave the school compound without official permission.": "Usiondoke kwenye eneo la shule bila ruhusa rasmi.",
+    "Turn off gas cylinders at the regulator after cooking and keep rooms well ventilated.": "Zima gesi kwenye kidhibiti baada ya kupika na hakikisha vyumba vina hewa ya kutosha.",
+    "Unplug irons, heaters, and chargers when not in use, and keep matches or lighters away from children.": "Chomoa pasi, hita na chaja zisipotumika, na weka viberiti na vimulika moto mbali na watoto.",
+    "Keep a bucket of sand, water, or a working fire extinguisher accessible at home.": "Weka ndoo ya mchanga, maji au kizima moto kinachofanya kazi mahali panapofikika nyumbani.",
+    "Do not leave cooking stoves, candles, or jikos unattended.": "Usiache majiko, mishumaa au jiko la mkaa bila uangalizi.",
+    "Do not store petrol, paraffin, or flammable liquids near open flames.": "Usihifadhi petroli, mafuta ya taa au vimiminika vinavyoweza kuwaka karibu na moto wazi.",
+
+    "4. Fire Safety & Evacuation": "4. Usalama wa Moto na Uokoaji",
+    "4.1 What to Do During a Fire": "4.1 Cha Kufanya Wakati wa Moto",
+    "4.2 Fire Evacuation at Home and School": "4.2 Kuhama Wakati wa Moto Nyumbani na Shuleni",
+    "4.3 Kitchen and Electrical Fires": "4.3 Moto wa Jikoni na wa Umeme",
+    "Raise the alarm.": "Toa tahadhari mara moja.",
+    "Warn everyone nearby.": "Waonye watu wote walio karibu.",
+    "Leave through the nearest safe exit.": "Ondoka kupitia njia ya karibu iliyo salama.",
+    "Stay low if there is smoke.": "Inama chini ikiwa kuna moshi.",
+    "Move to a safe outdoor meeting point.": "Nenda kwenye eneo salama la mkusanyiko nje.",
+    "Do not use lifts during a fire.": "Usitumie lifti wakati wa moto.",
+    "Do not return to a burning building.": "Usirudi kwenye jengo linalowaka moto.",
+    "Do not hide in cupboards.": "Usijifiche ndani ya kabati.",
+    "Do not open a hot door.": "Usifungue mlango wenye joto.",
+    "Do not waste time collecting belongings.": "Usipoteze muda kukusanya mali zako.",
+    "Know the emergency exits.": "Jua njia za kutokea wakati wa dharura.",
+    "Walk quickly without pushing others.": "Tembea haraka bila kusukumana na wengine.",
+    "Go to the agreed assembly point.": "Nenda kwenye eneo la mkusanyiko lililokubaliwa.",
+    "Tell responders if someone is missing.": "Wajulishe waokoaji ikiwa kuna mtu aliyepotea.",
+    "Do not run or push people.": "Usikimbie wala kuwasukuma watu.",
+    "Do not block emergency exits.": "Usizuie njia za kutokea wakati wa dharura.",
+    "Do not return for school bags or valuables.": "Usirudi kuchukua mabegi ya shule au vitu vya thamani.",
+    "Do not re-enter until authorities say it is safe.": "Usiingie tena hadi mamlaka zitangaze kuwa ni salama.",
+    "For a small cooking-oil fire, turn off the heat only if safe.": "Kwa moto mdogo wa mafuta ya kupikia, zima chanzo cha joto ikiwa tu ni salama.",
+    "Use an appropriate fire blanket or extinguisher only if trained and safe.": "Tumia blanketi maalumu la kuzimia moto au kizima moto kinachofaa ikiwa umefunzwa na ni salama kufanya hivyo.",
+    "Never pour water on burning cooking oil.": "Usimwage maji kamwe kwenye mafuta ya kupikia yanayowaka moto.",
+    "Never use water on an electrical fire.": "Usitumie maji kamwe kuzima moto wa umeme.",
+    "Do not fight a large or spreading fire.": "Usijaribu kuzima moto mkubwa au unaosambaa.",
+
+    "5. Everyday Hazard Prevention": "5. Kuzuia Hatari za Kila Siku",
+    "5.1 Preventing Falls and Slips": "5.1 Kuzuia Kuteleza na Kuanguka",
+    "5.2 Electrical Safety at Home": "5.2 Usalama wa Umeme Nyumbani",
+    "5.3 Preventing Burns and Scalds": "5.3 Kuzuia Kuungua",
+    "5.4 Household Chemical Safety": "5.4 Usalama wa Kemikali za Nyumbani",
+    "Keep floors clean and dry.": "Weka sakafu safi na kavu.",
+    "Use handrails on stairs.": "Shikilia reli za ngazi unapopanda au kushuka.",
+    "Wear suitable footwear.": "Vaa viatu vinavyofaa.",
+    "Keep walkways clear.": "Hakikisha njia za kutembea hazina vizuizi.",
+    "Use proper lighting.": "Tumia mwanga wa kutosha.",
+    "Do not run on wet floors.": "Usikimbie kwenye sakafu yenye maji.",
+    "Do not climb unstable furniture.": "Usipande samani zisizo imara.",
+    "Do not leave objects on staircases.": "Usiache vitu kwenye ngazi.",
+    "Do not ignore broken steps.": "Usipuuze ngazi zilizoharibika.",
+    "Keep electrical appliances away from water.": "Weka vifaa vya umeme mbali na maji.",
+    "Switch off appliances when not in use.": "Zima vifaa vya umeme visipotumika.",
+    "Report damaged electrical sockets.": "Ripoti soketi za umeme zilizoharibika.",
+    "Ask a qualified electrician to repair faults.": "Mwombe fundi umeme aliyehitimu kurekebisha hitilafu.",
+    "Do not touch appliances with wet hands.": "Usiguse vifaa vya umeme kwa mikono yenye maji.",
+    "Do not overload extension sockets.": "Usiunganishe vifaa vingi kupita kiasi kwenye soketi moja.",
+    "Do not use damaged electrical cables.": "Usitumie nyaya za umeme zilizoharibika.",
+    "Do not attempt electrical repairs without training.": "Usijaribu kutengeneza vifaa vya umeme bila mafunzo.",
+    "Cool a burn under cool running water for 20 minutes.": "Poza sehemu iliyoungua kwa maji baridi yanayotiririka kwa dakika 20.",
+    "Remove nearby jewellery if it is not stuck.": "Ondoa vito vilivyo karibu na jeraha ikiwa havijakwama.",
+    "Cover loosely with a clean, non-fluffy dressing.": "Funika kwa upole kwa kitambaa safi kisichoacha nyuzi.",
+    "Seek medical help for serious burns.": "Tafuta msaada wa matibabu kwa majeraha makubwa ya kuungua.",
+    "Do not apply ice directly.": "Usiweke barafu moja kwa moja kwenye ngozi.",
+    "Do not apply toothpaste or butter.": "Usipake dawa ya meno au siagi.",
+    "Do not burst blisters.": "Usipasue malengelenge.",
+    "Do not remove clothing stuck to the burn.": "Usiondoe nguo zilizokwama kwenye sehemu iliyoungua.",
+    "Keep chemicals in their original labelled containers.": "Hifadhi kemikali kwenye vyombo vyake vya awali vyenye lebo.",
+    "Store chemicals away from children.": "Hifadhi kemikali mbali na watoto.",
+    "Follow product instructions.": "Fuata maelekezo ya bidhaa.",
+    "Seek medical advice after accidental exposure.": "Tafuta ushauri wa matibabu baada ya kugusana na kemikali kwa bahati mbaya.",
+    "Never mix household cleaning chemicals.": "Usichanganye kamwe kemikali za kusafisha nyumba.",
+    "Do not store chemicals in drinking bottles.": "Usihifadhi kemikali kwenye chupa za kunywea.",
+    "Do not smell chemicals directly.": "Usinuse kemikali moja kwa moja.",
+
+    "6. Allergies & Asthma": "6. Mzio na Pumu",
+    "6.1 Food Allergies": "6.1 Mzio wa Vyakula",
+    "6.2 Severe Allergic Reactions (Anaphylaxis)": "6.2 Mzio Mkali wa Ghafla (Anaphylaxis)",
+    "6.3 Asthma Attacks": "6.3 Mashambulizi ya Pumu",
+    "Stop eating the suspected food.": "Acha kula chakula kinachoshukiwa kusababisha mzio.",
+    "Move away from the suspected allergen.": "Ondoka karibu na kitu kinachoshukiwa kusababisha mzio.",
+    "Watch for itching, rashes or swelling.": "Angalia dalili za kuwashwa, vipele au uvimbe.",
+    "Follow the person's allergy action plan.": "Fuata mpango wa hatua za kukabiliana na mzio wa mtu huyo.",
+    "Seek medical advice if symptoms develop.": "Tafuta ushauri wa matibabu ikiwa dalili zitaanza.",
+    "Do not eat more of the suspected food.": "Usiendelee kula chakula kinachoshukiwa.",
+    "Do not ignore swelling or breathing difficulties.": "Usipuuze uvimbe au matatizo ya kupumua.",
+    "Do not assume future reactions will be mild.": "Usidhani kuwa athari zijazo zitakuwa ndogo.",
+    "Call 999 or 112 immediately.": "Piga 999 au 112 mara moja.",
+    "Look for breathing difficulties, facial swelling or dizziness.": "Angalia matatizo ya kupumua, uvimbe wa uso au kizunguzungu.",
+    "Help the person use their prescribed adrenaline auto-injector according to their instructions.": "Msaidie mtu kutumia kifaa chake cha kujidunga adrenaline alichoandikiwa kulingana na maelekezo yake.",
+    "Help them remain in a safe position.": "Msaidie abaki katika mkao salama.",
+    "Stay with them until help arrives.": "Kaa naye hadi msaada ufike.",
+    "Do not leave the person alone.": "Usimwache mtu huyo peke yake.",
+    "Do not make them stand or walk.": "Usimlazimishe kusimama au kutembea.",
+    "Do not delay emergency treatment.": "Usicheleweshe matibabu ya dharura.",
+    "Do not rely on antihistamines instead of emergency treatment.": "Usitumie dawa za antihistamine badala ya matibabu ya dharura.",
+    "Help the person sit upright.": "Msaidie mtu akae wima.",
+    "Help them use their prescribed reliever inhaler according to their action plan.": "Msaidie kutumia inhaler yake ya kupunguza dalili kulingana na mpango wake wa matibabu.",
+    "Move them away from smoke and other triggers.": "Mtoe mbali na moshi na vitu vingine vinavyochochea pumu.",
+    "Call emergency services if breathing is severely difficult or symptoms are not improving.": "Piga simu kwa huduma za dharura ikiwa kupumua ni kugumu sana au dalili hazipungui.",
+    "Do not make the person lie flat.": "Usimlaze mtu huyo chali kabisa.",
+    "Do not expose them to smoke.": "Usimuweke kwenye moshi.",
+
+    "7. Minor Injuries & Everyday First Aid": "7. Majeraha Madogo na Huduma ya Kwanza ya Kila Siku",
+    "7.1 Small Cuts and Scratches": "7.1 Mipasuko Midogo na Mikwaruzo",
+    "7.2 Nosebleeds": "7.2 Kutokwa na Damu Puani",
+    "7.3 Bruises and Swelling": "7.3 Michubuko na Uvimbe",
+    "7.4 Sprains and Strains": "7.4 Kuteguka na Kukaza kwa Misuli",
+    "7.5 Minor Burns": "7.5 Michomo Midogo",
+    "Wash your hands before helping.": "Nawa mikono kabla ya kutoa msaada.",
+    "Rinse the wound with clean running water.": "Suuza jeraha kwa maji safi yanayotiririka.",
+    "Apply gentle pressure if bleeding.": "Weka shinikizo la upole ikiwa linavuja damu.",
+    "Cover the wound with a clean dressing.": "Funika jeraha kwa bandeji safi.",
+    "Seek medical advice if infection develops.": "Tafuta ushauri wa matibabu ikiwa dalili za maambukizi zitaonekana.",
+    "Do not touch the wound with dirty hands.": "Usiguse jeraha kwa mikono michafu.",
+    "Do not use unclean materials.": "Usitumie vifaa vichafu.",
+    "Do not ignore spreading redness or swelling.": "Usipuuze wekundu au uvimbe unaosambaa.",
+    "Sit upright and lean slightly forward.": "Kaa wima na uiname mbele kidogo.",
+    "Pinch the soft part of the nose continuously for 10–15 minutes.": "Finya sehemu laini ya pua bila kuachia kwa dakika 10–15.",
+    "Breathe through the mouth.": "Pumua kupitia mdomo.",
+    "Seek medical help if bleeding is heavy or does not stop.": "Tafuta msaada wa matibabu ikiwa damu ni nyingi au haikomi.",
+    "Do not tilt the head backwards.": "Usiinamishe kichwa nyuma.",
+    "Do not deliberately swallow blood.": "Usimeze damu kwa makusudi.",
+    "Do not repeatedly release the nose to check bleeding.": "Usiachie pua mara kwa mara ili kuangalia kama damu imekoma.",
+    "Rest the affected area.": "Pumzisha sehemu iliyoathirika.",
+    "Apply a cold pack wrapped in a towel for short periods.": "Weka kifurushi cha baridi kilichofungwa kwa taulo kwa muda mfupi.",
+    "Elevate the area if comfortable.": "Inua sehemu hiyo ikiwa ni rahisi kufanya hivyo.",
+    "Seek medical help if pain or swelling is severe.": "Tafuta msaada wa matibabu ikiwa maumivu au uvimbe ni mkubwa.",
+    "Do not apply ice directly to skin.": "Usiweke barafu moja kwa moja kwenye ngozi.",
+    "Do not massage a badly injured area.": "Usifanye masaji kwenye sehemu iliyojeruhiwa vibaya.",
+    "Do not ignore severe pain or deformity.": "Usipuuze maumivu makali au mabadiliko ya umbo la kiungo.",
+    "Stop the activity.": "Acha shughuli unayofanya.",
+    "Apply a wrapped cold pack.": "Weka kifurushi cha baridi kilichofungwa.",
+    "Seek medical assessment if movement is difficult or pain is severe.": "Tafuta uchunguzi wa matibabu ikiwa kusogea ni kugumu au maumivu ni makali.",
+    "Do not force the injured joint to move.": "Usilazimishe kiungo kilichojeruhiwa kusogea.",
+    "Do not continue playing sports with a serious injury.": "Usiendelee kucheza michezo ukiwa na jeraha kubwa.",
+    "Do not attempt to straighten a deformed joint.": "Usijaribu kunyoosha kiungo kilichobadilika umbo.",
+
+    "8. Common Medical Emergencies": "8. Dharura za Kawaida za Kimatibabu",
+    "8.1 Fainting": "8.1 Kuzimia",
+    "8.2 Seizures": "8.2 Degedege",
+    "8.3 Stroke Warning Signs": "8.3 Dalili za Kiharusi",
+    "8.4 Chest Pain and Suspected Heart Attack": "8.4 Maumivu ya Kifua na Dalili za Mshtuko wa Moyo",
+    "Help the person lie down if safe.": "Msaidie mtu alale chini ikiwa ni salama.",
+    "Check whether they respond and breathe normally.": "Angalia ikiwa anaitikia na anapumua kawaida.",
+    "Allow fresh air.": "Hakikisha anapata hewa safi.",
+    "Call emergency services if they do not recover quickly or have serious symptoms.": "Piga simu kwa huduma za dharura ikiwa hatazinduka haraka au ana dalili kali.",
+    "Monitor their condition.": "Fuatilia hali yake.",
+    "Do not force the person to stand.": "Usimlazimishe mtu kusimama.",
+    "Do not give food or drinks while unconscious.": "Usimpe chakula au kinywaji akiwa hajitambui.",
+    "Do not leave them unattended.": "Usimwache bila uangalizi.",
+    "Move dangerous objects away.": "Ondoa vitu hatari vilivyo karibu.",
+    "Protect the person's head with something soft.": "Linda kichwa cha mtu huyo kwa kitu laini.",
+    "Record how long the seizure lasts.": "Andika muda ambao degedege linadumu.",
+    "Stay nearby and monitor breathing.": "Kaa karibu na ufuatilie kupumua.",
+    "When movements stop, check breathing.": "Mitetemo ikikoma, angalia kupumua.",
+    "Do not restrain the person.": "Usimshikilie mtu huyo kwa nguvu ili kuzuia mwendo.",
+    "Never put anything inside their mouth.": "Usiweke kitu chochote kinywani mwake.",
+    "Do not give food or water during a seizure.": "Usimpe chakula au maji wakati wa degedege.",
+    "Check for a drooping face.": "Angalia ikiwa upande mmoja wa uso umedondoka.",
+    "Check whether one arm becomes weak.": "Angalia ikiwa mkono mmoja umedhoofika.",
+    "Listen for unclear or unusual speech.": "Sikiliza ikiwa usemi wake hauko wazi au si wa kawaida.",
+    "Record when symptoms first appeared.": "Andika muda ambao dalili zilianza.",
+    "Do not wait for symptoms to disappear.": "Usisubiri dalili zipotee.",
+    "Do not let the person drive themselves.": "Usimruhusu mtu huyo aendeshe gari mwenyewe.",
+    "Stop physical activity.": "Acha kufanya shughuli za kimwili.",
+    "Help the person rest in a comfortable position.": "Msaidie mtu huyo apumzike katika mkao unaomfaa.",
+    "Stay with the person.": "Kaa na mtu huyo.",
+    "Do not ignore unexplained chest pain.": "Usipuuze maumivu ya kifua yasiyoeleweka.",
+    "Do not make the person walk around.": "Usimlazimishe mtu huyo kutembea-tembea.",
+
+    "9. Environmental Emergencies": "9. Dharura za Kimazingira",
+    "9.1 Heat Exhaustion and Heatstroke": "9.1 Uchovu wa Joto na Kiharusi cha Joto",
+    "9.2 Cold Exposure and Hypothermia": "9.2 Kukabiliwa na Baridi Kali",
+    "9.3 Drowning Emergencies": "9.3 Dharura za Kuzama Majini",
+    "Move the person to a cooler place.": "Mpeleke mtu huyo mahali penye ubaridi.",
+    "Remove unnecessary outer clothing.": "Ondoa nguo za nje zisizohitajika.",
+    "Cool the person using water and ventilation.": "Mpunguzie joto kwa kutumia maji na hewa ya kutosha.",
+    "Give cool water only if fully awake and able to swallow safely.": "Mpe maji ya baridi ikiwa tu yuko macho kabisa na anaweza kumeza salama.",
+    "Call emergency services for confusion, collapse or suspected heatstroke.": "Piga simu kwa huduma za dharura ikiwa kuna kuchanganyikiwa, kuanguka au dalili za kiharusi cha joto.",
+    "Do not leave the person in direct sunlight.": "Usimwache mtu huyo kwenye jua kali moja kwa moja.",
+    "Do not force drinks on an unconscious person.": "Usimlazimishe mtu asiyejitambua kunywa.",
+    "Do not delay emergency help for suspected heatstroke.": "Usicheleweshe msaada wa dharura ikiwa unashuku kiharusi cha joto.",
+    "Move the person to a sheltered, warm place.": "Mpeleke mtu huyo mahali pa kujikinga na penye joto.",
+    "Remove wet clothing if possible.": "Ondoa nguo zenye unyevunyevu ikiwa inawezekana.",
+    "Cover with dry blankets.": "Mfunike kwa mablanketi makavu.",
+    "Seek urgent medical help for suspected hypothermia.": "Tafuta msaada wa haraka wa matibabu ikiwa unashuku athari za baridi kali.",
+    "Do not rub the person's skin.": "Usisugue ngozi ya mtu huyo.",
+    "Do not use direct intense heat.": "Usitumie joto kali moja kwa moja.",
+    "Call emergency services.": "Piga simu kwa huduma za dharura.",
+    "Get help from a trained lifeguard or rescuer.": "Pata msaada kutoka kwa mlinzi wa maji au mwokoaji aliyefunzwa.",
+    "Once safely out of the water, check responsiveness and breathing.": "Baada ya kumtoa majini kwa usalama, angalia ikiwa anaitikia na anapumua.",
+    "Follow emergency dispatcher instructions.": "Fuata maagizo ya mhudumu wa simu za dharura.",
+    "Use CPR and an AED if trained or guided by a dispatcher.": "Tumia CPR na kifaa cha AED ikiwa umefunzwa au umeelekezwa na mhudumu wa dharura.",
+    "Do not enter dangerous water for an untrained rescue.": "Usiingie kwenye maji hatari kufanya uokoaji ikiwa hujafunzwa.",
+    "Do not assume someone is safe simply because they are out of the water.": "Usidhani mtu yuko salama kwa sababu tu ametolewa majini.",
+
+    "10. Animal Bites & Insect Stings": "10. Kuumwa na Wanyama na Wadudu",
+    "10.1 Dog and Cat Bites": "10.1 Kuumwa na Mbwa na Paka",
+    "10.2 Bee and Wasp Stings": "10.2 Kuumwa na Nyuki na Nyigu",
+    "Move away from the animal.": "Ondoka mbali na mnyama huyo.",
+    "Wash the wound with soap and running water for about 15 minutes.": "Osha jeraha kwa sabuni na maji yanayotiririka kwa takriban dakika 15.",
+    "Seek medical care promptly for rabies and tetanus assessment.": "Tafuta huduma ya matibabu haraka ili kuchunguzwa kuhusu kichaa cha mbwa na pepopunda.",
+    "Report the animal if possible without approaching it.": "Ripoti kuhusu mnyama huyo ikiwezekana bila kumkaribia.",
+    "Do not ignore animal bites, even small ones.": "Usipuuze kuumwa na mnyama hata ikiwa jeraha ni dogo.",
+    "Do not apply traditional remedies.": "Usitumie tiba za kienyeji kwenye jeraha.",
+    "Do not approach an aggressive animal.": "Usimkaribie mnyama mkali.",
+    "Move away from the insects.": "Ondoka mbali na wadudu hao.",
+    "Remove a visible bee sting carefully if possible.": "Ondoa mwiba wa nyuki unaoonekana kwa uangalifu ikiwa inawezekana.",
+    "Apply a cold pack wrapped in cloth.": "Weka kifurushi cha baridi kilichofungwa kwa kitambaa.",
+    "Watch for signs of a severe allergic reaction.": "Angalia dalili za mzio mkali.",
+    "Call emergency services if breathing becomes difficult or the face or throat swells.": "Piga simu kwa huduma za dharura ikiwa kupumua kunakuwa kugumu au uso au koo vinavimba.",
+    "Do not scratch the affected area.": "Usikune sehemu iliyoathirika.",
+    "Do not approach an active swarm.": "Usikaribie kundi la wadudu wanaoshambulia.",
+
+    "11. Choking & Breathing Emergencies": "11. Kukabwa na Dharura za Kupumua",
+    "11.1 Choking on Food or Objects": "11.1 Kukabwa na Chakula au Vitu",
+    "11.2 Severe Breathing Difficulties": "11.2 Matatizo Makali ya Kupumua",
+    "Ask whether the person can speak, cough or breathe.": "Uliza ikiwa mtu huyo anaweza kuzungumza, kukohoa au kupumua.",
+    "Get a trained first aider to provide age-appropriate choking assistance.": "Mwite mtu aliyefunzwa huduma ya kwanza ili kutoa msaada unaofaa kulingana na umri.",
+    "If the person becomes unresponsive, follow emergency CPR instructions.": "Ikiwa mtu huyo hataitikia, fuata maagizo ya CPR ya dharura.",
+    "Do not give food or water to someone who is choking.": "Usimpe chakula au maji mtu anayekabwa.",
+    "Do not perform blind finger sweeps inside the mouth.": "Usiingize vidole mdomoni bila kuona kitu kilichokwama.",
+    "Help the person sit in a comfortable position.": "Msaidie mtu huyo kukaa katika mkao unaomfaa.",
+    "Loosen tight clothing around the neck.": "Legeza nguo zinazobana shingoni.",
+    "Help with prescribed emergency medication if appropriate.": "Msaidie kutumia dawa za dharura alizoandikiwa ikiwa inafaa.",
+    "Monitor breathing until help arrives.": "Fuatilia kupumua hadi msaada ufike.",
+    "Do not force food or drinks.": "Usimlazimishe kula au kunywa.",
+    "Do not ignore severe breathing difficulties.": "Usipuuze matatizo makali ya kupumua.",
+
+    "12. Personal & Public Health Safety": "12. Usalama wa Afya Binafsi na ya Umma",
+    "12.1 Hand Hygiene": "12.1 Usafi wa Mikono",
+    "12.2 Food Safety": "12.2 Usalama wa Chakula",
+    "12.3 Safe Drinking Water": "12.3 Maji Salama ya Kunywa",
+    "Wash hands using soap and clean running water.": "Nawa mikono kwa sabuni na maji safi yanayotiririka.",
+    "Wash before preparing food.": "Nawa mikono kabla ya kuandaa chakula.",
+    "Wash after using the toilet.": "Nawa mikono baada ya kutumia choo.",
+    "Wash after handling rubbish.": "Nawa mikono baada ya kushika taka.",
+    "Use hand sanitiser when appropriate if soap and water are unavailable.": "Tumia dawa ya kusafisha mikono ikiwa inafaa na sabuni na maji hazipatikani.",
+    "Do not prepare food with dirty hands.": "Usiandae chakula kwa mikono michafu.",
+    "Do not share dirty towels.": "Usishirikiane taulo chafu.",
+    "Do not ignore basic hygiene.": "Usipuuze usafi wa msingi.",
+    "Wash fruits and vegetables with safe water.": "Osha matunda na mboga kwa maji salama.",
+    "Cook food thoroughly.": "Pika chakula vizuri hadi kiive.",
+    "Keep raw and cooked food separate.": "Tenganisha chakula kibichi na kilichopikwa.",
+    "Store food at safe temperatures.": "Hifadhi chakula katika viwango vya joto vinavyofaa.",
+    "Keep cooking surfaces clean.": "Weka sehemu za kupikia katika hali ya usafi.",
+    "Do not eat food that appears spoiled.": "Usile chakula kinachoonekana kimeharibika.",
+    "Do not use unsafe drinking water.": "Usitumie maji yasiyo salama kwa kunywa.",
+    "Do not leave cooked food exposed for long periods.": "Usiache chakula kilichopikwa wazi kwa muda mrefu.",
+    "Do not mix raw meat with ready-to-eat food.": "Usichanganye nyama mbichi na chakula kilicho tayari kuliwa.",
+    "Use water from a trusted safe source.": "Tumia maji kutoka chanzo salama unachokiamini.",
+    "Follow public health advice on treating drinking water.": "Fuata ushauri wa afya ya umma kuhusu kutibu maji ya kunywa.",
+    "Store drinking water in clean, covered containers.": "Hifadhi maji ya kunywa kwenye vyombo safi vilivyofunikwa.",
+    "Keep water containers clean.": "Weka vyombo vya maji katika hali ya usafi.",
+    "Do not drink water from unknown contaminated sources.": "Usinywe maji kutoka vyanzo visivyojulikana au vilivyochafuliwa.",
+    "Do not use dirty storage containers.": "Usitumie vyombo vichafu vya kuhifadhia maji.",
+    "Do not assume clear-looking water is always safe.": "Usidhani kuwa maji yanayoonekana safi huwa salama kila wakati.",
+
+    "13. Basic First-Aid Kit Checklist": "13. Orodha ya Vifaa vya Msingi vya Huduma ya Kwanza",
+    "Items that can be included in a household first-aid kit.": "Vitu vinavyoweza kuwekwa kwenye sanduku la huduma ya kwanza nyumbani.",
+    "13.1 First-Aid Kit Supplies": "13.1 Vifaa vya Sanduku la Huduma ya Kwanza",
+    "Disposable medical gloves.": "Glavu za matibabu za matumizi ya mara moja.",
+    "Sterile gauze pads.": "Vitambaa tasa vya kufunika majeraha.",
+    "Adhesive bandages.": "Plasta za kufunika majeraha.",
+    "Medical tape.": "Tepi ya kimatibabu.",
+    "Clean wound dressings.": "Vitambaa safi vya kufunika majeraha.",
+    "Bandages.": "Bandeji.",
+    "Digital thermometer.": "Kipimajoto cha kidijitali.",
+    "Blunt-ended scissors.": "Mikasi yenye ncha butu.",
+    "Safety pins.": "Pini za usalama.",
+    "Emergency contact information.": "Taarifa za mawasiliano ya dharura.",
+    "Personal prescribed emergency medication.": "Dawa za dharura ulizoandikiwa binafsi.",
+    "First-aid instruction booklet.": "Kijitabu cha maelekezo ya huduma ya kwanza.",
+    "Do not use expired supplies.": "Usitumie vifaa vilivyopitwa na muda wake.",
+    "Do not store medicines where children can reach them.": "Usihifadhi dawa mahali ambapo watoto wanaweza kuzifikia.",
+    "Do not share used medical supplies.": "Usishirikiane vifaa vya matibabu vilivyotumika.",
+    "Do not use equipment you have not been trained to operate.": "Usitumie vifaa ambavyo hujafundishwa kuviendesha.",
+
+    "14. Gender & Child Safety Services": "14. Huduma za Usalama wa Jinsia na Watoto",
+    "Information about getting help and protecting people from abuse and danger.": "Taarifa kuhusu kupata msaada na kuwalinda watu dhidi ya ukatili na hatari.",
+    "14.1 Gender-Based Violence (GBV) & Domestic Abuse": "14.1 Ukatili wa Kijinsia na Ukatili wa Nyumbani",
+    "14.2 Sexual Assault & Immediate Medical Help": "14.2 Ukatili wa Kingono na Msaada wa Haraka wa Matibabu",
+    "14.3 Child Abuse, Neglect & Danger": "14.3 Unyanyasaji, Kutelekezwa na Hatari kwa Watoto",
+    "14.4 Missing or Lost Child": "14.4 Mtoto Aliyepotea",
+    "If you are in immediate danger, move to a safer place if possible.": "Ikiwa uko katika hatari ya haraka, nenda mahali salama zaidi ikiwezekana.",
+    "Call 1195 for the National Gender-Based Violence Helpline.": "Piga 1195 kwa Nambari ya Kitaifa ya Msaada wa Ukatili wa Kijinsia.",
+    "Call 999 or 112 if urgent police assistance is needed.": "Piga 999 au 112 ikiwa unahitaji msaada wa haraka wa polisi.",
+    "Speak to a trusted person who can help you stay safe.": "Zungumza na mtu unayemwamini anayeweza kukusaidia kuwa salama.",
+    "You can report the incident at a police station and ask for the Police Gender Desk.": "Unaweza kuripoti tukio katika kituo cha polisi na kuomba kuonana na dawati la masuala ya kijinsia.",
+    "Do not force a survivor to share their story publicly.": "Usimlazimishe mwathiriwa kueleza yaliyompata hadharani.",
+    "Do not ignore threats or repeated violence.": "Usipuuze vitisho au ukatili unaojirudia.",
+    "Move to a safe place and seek help from a trusted person.": "Nenda mahali salama na utafute msaada kutoka kwa mtu unayemwamini.",
+    "Go to the nearest hospital as soon as possible.": "Nenda hospitali iliyo karibu haraka iwezekanavyo.",
+    "Ask medical professionals about HIV prevention medicine called PEP, which must be started as soon as possible and within 72 hours.": "Waulize wahudumu wa afya kuhusu dawa za kuzuia maambukizi ya VVU zinazoitwa PEP. Dawa hizi zinapaswa kuanzishwa haraka iwezekanavyo na ndani ya saa 72.",
+    "Ask about treatment for injuries, infections, pregnancy prevention and emotional support.": "Uliza kuhusu matibabu ya majeraha, maambukizi, kuzuia mimba na msaada wa kihisia.",
+    "You should still seek medical care even if you have already bathed or changed clothes.": "Bado unapaswa kutafuta huduma ya matibabu hata kama tayari umeoga au kubadilisha nguo.",
+    "Do not delay going to hospital.": "Usicheleweshe kwenda hospitalini.",
+    "Do not blame yourself or the survivor.": "Usijilaumu wala kumlaumu mwathiriwa.",
+    "Do not allow fear or embarrassment to stop you from asking for help.": "Usiruhusu hofu au aibu ikuzuie kuomba msaada.",
+    "Call 116 for the free National Child Helpline, available 24 hours a day.": "Piga 116 kwa Nambari ya Kitaifa ya Msaada kwa Watoto bila malipo, inayopatikana saa 24 kwa siku.",
+    "Move the child to a safe place if possible.": "Mpeleke mtoto mahali salama ikiwezekana.",
+    "Tell a trusted adult, such as a safe family member or teacher.": "Mweleze mtu mzima unayemwamini, kama mwanafamilia salama au mwalimu.",
+    "Contact a Children's Officer for child protection assistance.": "Wasiliana na Afisa wa Watoto kwa msaada wa ulinzi wa mtoto.",
+    "Listen calmly and take the child's concerns seriously.": "Sikiliza kwa utulivu na uchukulie wasiwasi wa mtoto kwa uzito.",
+    "Do not blame or punish a child for reporting abuse.": "Usimlaumu wala kumwadhibu mtoto kwa kuripoti unyanyasaji.",
+    "Do not ignore signs of neglect or exploitation.": "Usipuuze dalili za kutelekezwa au kunyonywa.",
+    "Do not promise to keep a dangerous situation secret.": "Usiahidi kuficha siri hali inayohatarisha usalama.",
+    "Report the missing child immediately at the nearest police station.": "Ripoti kupotea kwa mtoto mara moja katika kituo cha polisi kilicho karibu.",
+    "Share a recent photograph and the child's description with the authorities.": "Wape mamlaka picha ya hivi karibuni na maelezo ya mtoto.",
+    "Check nearby safe places with trusted adults.": "Angalia maeneo salama yaliyo karibu ukiwa na watu wazima unaowaamini.",
+    "Give the police information about where and when the child was last seen.": "Wape polisi taarifa kuhusu mahali na wakati mtoto alionekana mara ya mwisho.",
+    "Keep your phone available for calls from the authorities.": "Hakikisha simu yako inapatikana ili kupokea simu kutoka kwa mamlaka.",
+    "Do not wait 24 hours before reporting a missing child.": "Usisubiri saa 24 kabla ya kuripoti mtoto aliyepotea.",
+    "Do not search dangerous places alone.": "Usitafute mtoto peke yako katika maeneo hatari.",
+
+    "15. Computer & Digital Safety": "15. Usalama wa Kompyuta na Kidijitali",
+    "Learn how to protect your computer, personal information and yourself when using technology.": "Jifunze jinsi ya kulinda kompyuta yako, taarifa zako binafsi na usalama wako unapotumia teknolojia.",
+    "15.1 Computer Hardware Safety": "15.1 Usalama wa Vifaa vya Kompyuta",
+    "15.2 Internet & Online Safety": "15.2 Usalama wa Intaneti",
+    "15.3 Viruses, Malware & Computer Protection": "15.3 Virusi, Programu Hasidi na Ulinzi wa Kompyuta",
+    "15.4 Cyberbullying & Online Harassment": "15.4 Unyanyasaji wa Mtandaoni",
+    "15.5 Data Privacy & Identity Protection": "15.5 Faragha ya Taarifa na Ulinzi wa Utambulisho",
+    "15.6 Computer Ergonomics & Health": "15.6 Mkao Sahihi wa Kutumia Kompyuta na Afya",
+    "15.7 What to Do During a Computer Emergency": "15.7 Cha Kufanya Wakati wa Dharura ya Kompyuta",
+    "Keep computers in clean and well-ventilated areas.": "Weka kompyuta katika maeneo safi yenye hewa ya kutosha.",
+    "Keep liquids away from computers and keyboards.": "Weka vimiminika mbali na kompyuta na kibodi.",
+    "Use the correct power cables and chargers.": "Tumia nyaya za umeme na chaja zinazofaa.",
+    "Keep computer ventilation openings clear.": "Hakikisha matundu ya kupitisha hewa ya kompyuta hayajazibwa.",
+    "Switch off equipment before cleaning it.": "Zima vifaa kabla ya kuvisafisha.",
+    "Keep cables organised to prevent tripping.": "Panga nyaya vizuri ili kuzuia watu kujikwaa.",
+    "Do not insert objects into computer openings.": "Usiingize vitu kwenye matundu ya kompyuta.",
+    "Do not block cooling fans.": "Usizibe feni za kupooza kompyuta.",
+    "Use strong and unique passwords.": "Tumia nywila imara na za kipekee.",
+    "Enable two-factor authentication.": "Washa uthibitishaji wa hatua mbili.",
+    "Visit trusted websites.": "Tembelea tovuti unazoziamini.",
+    "Check website addresses before entering information.": "Angalia anwani za tovuti kabla ya kuingiza taarifa.",
+    "Keep your browser updated.": "Hakikisha kivinjari chako kimesasishwa.",
+    "Think carefully before sharing personal information online.": "Fikiria kwa makini kabla ya kushiriki taarifa binafsi mtandaoni.",
+    "Do not share passwords with strangers.": "Usishiriki nywila na watu usiowajua.",
+    "Do not click suspicious links.": "Usibofye viungo vinavyotia shaka.",
+    "Do not download unknown files.": "Usipakue faili zisizojulikana.",
+    "Do not share your home address publicly.": "Usishiriki anwani ya nyumbani hadharani.",
+    "Do not trust every message you receive online.": "Usiamini kila ujumbe unaopokea mtandaoni.",
+    "Install trusted security software.": "Sakinisha programu za usalama unazoziamini.",
+    "Keep your operating system updated.": "Hakikisha mfumo wa uendeshaji wa kompyuta yako umesasishwa.",
+    "Scan suspicious downloaded files.": "Chunguza faili zilizopakuliwa zinazotia shaka.",
+    "Back up important files regularly.": "Hifadhi nakala za faili muhimu mara kwa mara.",
+    "Use trusted software download sources.": "Pakua programu kutoka vyanzo vinavyoaminika.",
+    "Report unusual computer behaviour to a trusted technician.": "Ripoti tabia isiyo ya kawaida ya kompyuta kwa fundi unayemwamini.",
+    "Do not open unexpected attachments.": "Usifungue viambatisho usivyotarajia.",
+    "Do not install pirated software.": "Usisakinishe programu zilizopatikana kinyume cha sheria.",
+    "Do not ignore security warnings.": "Usipuuze maonyo ya usalama.",
+    "Do not connect unknown USB devices.": "Usiunganishe vifaa vya USB usivyovijua.",
+    "Block accounts that harass or threaten you.": "Zuia akaunti zinazokunyanyasa au kukutishia.",
+    "Report abusive behaviour to the platform.": "Ripoti tabia ya unyanyasaji kwa jukwaa husika.",
+    "Save relevant evidence safely.": "Hifadhi ushahidi unaohusika kwa usalama.",
+    "Tell a trusted adult, teacher or guardian.": "Mweleze mtu mzima, mwalimu au mlezi unayemwamini.",
+    "Seek help if you feel threatened.": "Tafuta msaada ikiwa unatishiwa.",
+    "Do not respond to online threats with threats.": "Usijibu vitisho vya mtandaoni kwa vitisho vingine.",
+    "Do not share private conversations publicly.": "Usisambaze mazungumzo ya faragha hadharani.",
+    "Do not meet online strangers alone.": "Usikutane peke yako na watu uliokutana nao mtandaoni.",
+    "Do not blame yourself for being harassed.": "Usijilaumu kwa kunyanyaswa.",
+    "Log out after using shared computers.": "Toka kwenye akaunti zako baada ya kutumia kompyuta ya pamoja.",
+    "Lock your computer when leaving it.": "Funga kompyuta yako unapoiacha.",
+    "Use privacy settings on social media.": "Tumia mipangilio ya faragha kwenye mitandao ya kijamii.",
+    "Keep personal documents secure.": "Hifadhi nyaraka binafsi kwa usalama.",
+    "Use secure connections when handling sensitive information.": "Tumia miunganisho salama unaposhughulikia taarifa nyeti.",
+    "Review app permissions regularly.": "Kagua ruhusa za programu mara kwa mara.",
+    "Do not share verification codes.": "Usishiriki misimbo ya uthibitishaji.",
+    "Do not save passwords on public computers.": "Usihifadhi nywila kwenye kompyuta za umma.",
+    "Do not share identity documents with unknown people.": "Usishiriki nyaraka za utambulisho na watu usiowajua.",
+    "Do not leave accounts logged in on shared devices.": "Usiache akaunti zako zikiwa zimeingia kwenye vifaa vya pamoja.",
+    "Sit in a comfortable position.": "Kaa katika mkao unaokufaa.",
+    "Keep your screen at a comfortable viewing distance.": "Weka skrini katika umbali unaofaa kwa macho.",
+    "Take regular breaks from the screen.": "Pumzika mara kwa mara unapotumia skrini.",
+    "Adjust screen brightness to comfortable levels.": "Rekebisha mwangaza wa skrini uwe katika kiwango kinachofaa.",
+    "Stretch gently during breaks.": "Jinyooshe taratibu wakati wa mapumziko.",
+    "Use suitable lighting while working.": "Tumia mwanga unaofaa unapofanya kazi.",
+    "Do not sit in one position for too long.": "Usikae katika mkao mmoja kwa muda mrefu sana.",
+    "Do not ignore eye discomfort.": "Usipuuze usumbufu wa macho.",
+    "If you notice smoke or burning smells, move away from the equipment.": "Ukiona moshi au kunusa harufu ya kitu kinachoungua, ondoka mbali na kifaa.",
+    "Warn people nearby.": "Waonye watu walio karibu.",
+    "If there is an electrical fire, do not use water.": "Ikiwa kuna moto wa umeme, usitumie maji.",
+    "Do not touch exposed electrical wires.": "Usiguse nyaya za umeme zilizo wazi.",
+    "Get help from a qualified electrician or emergency responder.": "Pata msaada kutoka kwa fundi umeme aliyehitimu au mhudumu wa dharura.",
+    "If an account is compromised, change its password using a trusted device.": "Ikiwa akaunti imevamiwa, badilisha nywila yake kwa kutumia kifaa unachokiamini.",
+    "Contact your bank immediately if financial information may have been exposed.": "Wasiliana na benki yako mara moja ikiwa taarifa zako za kifedha zinaweza kuwa zimefichuliwa.",
+    "Do not attempt to repair live electrical equipment.": "Usijaribu kutengeneza vifaa vya umeme ambavyo bado vina umeme.",
+    "Do not touch someone receiving an electric shock until the power source is safely disconnected.": "Usimguse mtu anayepigwa na shoti ya umeme hadi chanzo cha umeme kitenganishwe kwa usalama.",
+    "Do not ignore signs of overheating or electrical damage.": "Usipuuze dalili za joto kupita kiasi au uharibifu wa umeme.",
+
+    "No emergency headings matched": "Hakuna vichwa vya dharura vilivyolingana na",
+    "Found": "Vimepatikana",
+    "matching section(s).": "sehemu zinazolingana."
+};
+
+var originalTextNodes = [];
+var originalAttributes = [];
+
+function prepareTranslations() {
+    var walker = document.createTreeWalker(
+        document.body,
+        NodeFilter.SHOW_TEXT
+    );
+
+    var node;
+
+    while (node = walker.nextNode()) {
+        if (node.nodeValue.trim() !== "") {
+            originalTextNodes.push({
+                node: node,
+                original: node.nodeValue
+            });
+        }
+    }
+
+    var allElements = document.querySelectorAll("[placeholder], [aria-label]");
+
+    allElements.forEach(function(element) {
+        if (element.hasAttribute("placeholder")) {
+            originalAttributes.push({
+                element: element,
+                attribute: "placeholder",
+                original: element.getAttribute("placeholder")
+            });
+        }
+
+        if (element.hasAttribute("aria-label")) {
+            originalAttributes.push({
+                element: element,
+                attribute: "aria-label",
+                original: element.getAttribute("aria-label")
+            });
+        }
+    });
+}
+
+function changeLanguage(language) {
+    originalTextNodes.forEach(function(item) {
+        var english = item.original.trim();
+
+        if (language === "sw" && translations[english]) {
+            item.node.nodeValue = item.original.replace(
+                english,
+                translations[english]
+            );
+        } else {
+            item.node.nodeValue = item.original;
+        }
+    });
+
+    originalAttributes.forEach(function(item) {
+        var english = item.original;
+
+        if (language === "sw" && translations[english]) {
+            item.element.setAttribute(
+                item.attribute,
+                translations[english]
+            );
+        } else {
+            item.element.setAttribute(
+                item.attribute,
+                english
+            );
+        }
+    });
+
+    document.documentElement.lang = language;
+
+    if (language === "sw") {
+        document.title = "HarakaAid Kenya - Mwongozo wa Dharura";
+    } else {
+        document.title = "HarakaAid Kenya - Emergency Guide";
+    }
+
+    localStorage.setItem("harakaLanguage", language);
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+    prepareTranslations();
+
+    var savedLanguage = localStorage.getItem("harakaLanguage");
+
+    if (savedLanguage === "sw") {
+        changeLanguage("sw");
+    }
+
+    var searchInput = document.getElementById("guideSearch");
+
+    if (!searchInput) return;
+
+    var statusMsg = document.createElement("p");
+    statusMsg.style.margin = "8px 0 0 0";
+    statusMsg.style.fontWeight = "bold";
+    statusMsg.style.color = "#b30000";
+    searchInput.parentElement.appendChild(statusMsg);
+
+    var topicSections = Array.from(
+        document.querySelectorAll("body > section")
+    ).filter(function(section) {
+        return section.querySelector(":scope > h2") !== null;
+    });
+
+    searchInput.addEventListener("input", function() {
+        var query = this.value.toLowerCase().trim();
+        var matchCount = 0;
+
+        topicSections.forEach(function(section) {
+            var heading = section.querySelector(":scope > h2");
+            var headingText = heading ? heading.textContent.toLowerCase() : "";
+
+            var headingMatches = headingText.includes(query);
+            var details = section.querySelectorAll(":scope > details");
+            var subtopicMatches = false;
+
+            details.forEach(function(detail) {
+                var summary = detail.querySelector("summary");
+                var summaryText = summary ? summary.textContent.toLowerCase() : "";
+                var matches = summaryText.includes(query);
+
+                if (query === "" || headingMatches || matches) {
+                    detail.style.display = "";
+                    detail.open = query !== "" && matches;
+
+                    if (matches) {
+                        subtopicMatches = true;
+                    }
+                } else {
+                    detail.style.display = "none";
+                    detail.open = false;
+                }
+            });
+
+            if (query === "" || headingMatches || subtopicMatches) {
+                section.style.display = "";
+
+                if (query !== "") {
+                    matchCount++;
+                }
+            } else {
+                section.style.display = "none";
+            }
+        });
+
+        if (query === "") {
+            statusMsg.textContent = "";
+        } else if (matchCount === 0) {
+            statusMsg.textContent = "No emergency headings matched \"" + this.value + "\".";
+        } else {
+            statusMsg.textContent = "Found " + matchCount + " matching section(s).";
+        }
+    });
+});
+</script>
+
+<div id="settingsDrawer" class="settings-drawer">
+        <button onclick="changeLanguage('en')">🇬🇧 English</button>
+        <button onclick="changeLanguage('sw')">🇰🇪 Kiswahili</button>
+    </div>
+</div>
+
+</body>
+
+</html>

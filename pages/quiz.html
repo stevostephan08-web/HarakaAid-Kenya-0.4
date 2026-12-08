@@ -1,0 +1,862 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="icon" href="../img1.png" type="image/x-icon">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HarakaAid Kenya - Safety Quiz</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #fff4df;
+    color: #3b1608;
+}
+
+header {
+    background: #3b1608;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 5px;
+}
+
+header p {
+    color: #d99a24;
+}
+
+.container {
+    max-width: 850px;
+    margin: 25px auto;
+    padding: 15px;
+}
+
+.progress-box {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.progress {
+    height: 12px;
+    background: #ddd;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: #278a19;
+    transition: 0.3s;
+}
+
+.question {
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.question h3 {
+    margin-top: 0;
+}
+
+.section-title {
+    background: #d99a24;
+    padding: 12px;
+    border-radius: 8px;
+    margin-top: 25px;
+}
+
+.option {
+    display: block;
+    background: #fff4df;
+    border: 2px solid #ddd;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 9px 0;
+    cursor: pointer;
+}
+
+.option:hover {
+    border-color: #d99a24;
+}
+
+.option input {
+    margin-right: 8px;
+}
+
+.correct {
+    background: #d9f5d5;
+    border-color: #278a19;
+}
+
+.wrong {
+    background: #ffe0e0;
+    border-color: #d71920;
+}
+
+.feedback {
+    margin-top: 10px;
+    font-weight: bold;
+}
+
+button {
+    background: #d71920;
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    margin: 8px 5px 8px 0;
+}
+
+button:hover {
+    background: #278a19;
+}
+
+button:disabled {
+    background: #888;
+    cursor: not-allowed;
+}
+
+#result {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+    margin-top: 25px;
+    text-align: center;
+}
+
+#result h2 {
+    color: #278a19;
+}
+
+.section-result {
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    padding: 8px;
+}
+
+.home-button {
+    display: inline-block;
+    background: #3b1608;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    margin-top: 15px;
+}
+
+footer {
+    background: #3b1608;
+    color: white;
+    text-align: center;
+    padding: 18px;
+    margin-top: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <a class="home-button" href="../index.html">🏠 Home</a>
+    <h1>🛡️ HarakaAid Kenya</h1>
+    <p>Quick Help. Safer Lives.</p>
+    <h2>60-Question Safety Quiz</h2>
+    <p>Test your safety knowledge!</p>
+</header>
+
+<div class="container">
+
+    <div class="progress-box">
+        <strong>Quiz Progress</strong>
+        <p id="progressText">0 of 60 questions answered</p>
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <button onclick="submitQuiz()" id="submitButton">
+        Submit Quiz
+    </button>
+
+    <button onclick="restartQuiz()">
+        Restart Quiz
+    </button>
+
+    <div id="result">
+        <h2>Quiz Results</h2>
+        <h1 id="score"></h1>
+        <h3 id="percentage"></h3>
+        <p id="message"></p>
+        <h3>Section Results</h3>
+        <div id="sectionResults"></div>
+        <a href="../index.html" class="home-button">🏠 Back to Home</a>
+    </div>
+
+</div>
+
+<footer>
+    <p>HarakaAid Kenya © 2026</p>
+    <p>Learn Safety. Save Lives.</p>
+</footer>
+
+<script>
+var questions = [
+
+{
+section: "1. Flash Floods & Landslides",
+q: "What should you do when floodwater begins entering your home?",
+a: ["Move to higher ground", "Stay in the basement", "Walk through the water", "Touch electrical wires"],
+correct: 0,
+explanation: "Move to higher ground and follow official evacuation instructions."
+},
+{
+section: "1. Flash Floods & Landslides",
+q: "Which place is dangerous during a landslide?",
+a: ["An open safe area", "A valley below a steep slope", "A designated shelter", "A stable building away from the slope"],
+correct: 1,
+explanation: "Valleys below steep slopes can be exposed to moving soil and debris."
+},
+{
+section: "1. Flash Floods & Landslides",
+q: "What should you do if a road is covered by floodwater?",
+a: ["Drive quickly through it", "Walk across it", "Turn back and find a safe route", "Follow another vehicle"],
+correct: 2,
+explanation: "Floodwater can be deeper and stronger than it appears."
+},
+{
+section: "1. Flash Floods & Landslides",
+q: "Which item is useful in an emergency bag?",
+a: ["A television", "A heavy chair", "A glass decoration", "A torch and batteries"],
+correct: 3,
+explanation: "A torch helps you see when electricity is unavailable."
+},
+
+{
+section: "2. Road Accident Bystander Guide",
+q: "What should you do first when arriving at a road accident?",
+a: ["Check whether the area is safe", "Run into traffic", "Move every injured person", "Take photographs"],
+correct: 0,
+explanation: "Check for traffic, fire and other dangers before approaching."
+},
+{
+section: "2. Road Accident Bystander Guide",
+q: "Which emergency number can be used in Kenya?",
+a: ["555", "999", "333", "777"],
+correct: 1,
+explanation: "999 is a recognised emergency number in Kenya."
+},
+{
+section: "2. Road Accident Bystander Guide",
+q: "What should you do if an injured person is unconscious but breathing normally?",
+a: ["Give them food", "Make them stand", "Call for emergency help and monitor breathing", "Leave them alone"],
+correct: 2,
+explanation: "Get emergency assistance and keep monitoring their breathing."
+},
+{
+section: "2. Road Accident Bystander Guide",
+q: "Should you remove a helmet from an injured motorcyclist?",
+a: ["Always remove it", "Remove it quickly", "Ask bystanders to remove it", "Do not remove it unless necessary to manage an immediate life-threatening problem"],
+correct: 3,
+explanation: "Unnecessary helmet removal can worsen a neck injury. Follow emergency dispatcher instructions."
+},
+
+{
+section: "3. Snakebite & Poisoning First Aid",
+q: "What should you do after a snakebite?",
+a: ["Keep the person calm and seek urgent medical help", "Cut the bite", "Suck out the venom", "Apply ice directly"],
+correct: 0,
+explanation: "Keep the person still and get urgent medical treatment."
+},
+{
+section: "3. Snakebite & Poisoning First Aid",
+q: "What should you do if someone swallows a poisonous substance?",
+a: ["Force them to vomit", "Seek urgent poison or medical advice", "Give unknown medicines", "Ignore it"],
+correct: 1,
+explanation: "Do not induce vomiting. Get professional advice immediately."
+},
+{
+section: "3. Snakebite & Poisoning First Aid",
+q: "Why should you avoid handling a dead snake after a bite?",
+a: ["It is always harmless", "It can fly", "It may still bite through reflex action", "It produces water"],
+correct: 2,
+explanation: "Avoid touching snakes, including those that appear dead."
+},
+{
+section: "3. Snakebite & Poisoning First Aid",
+q: "What information should you give medical workers after poisoning?",
+a: ["Your favourite food", "The weather only", "A made-up story", "The substance involved and when exposure happened"],
+correct: 3,
+explanation: "The substance and time of exposure help medical workers decide on treatment."
+},
+
+{
+section: "4. Fire Safety & Evacuation",
+q: "What should you do when you discover a fire?",
+a: ["Raise the alarm and leave safely", "Hide in a cupboard", "Collect all your belongings", "Use a lift"],
+correct: 0,
+explanation: "Alert others and evacuate using a safe exit."
+},
+{
+section: "4. Fire Safety & Evacuation",
+q: "Which number is used for fire emergencies in Kenya?",
+a: ["111", "999", "555", "222"],
+correct: 1,
+explanation: "999 is one of Kenya's emergency numbers."
+},
+{
+section: "4. Fire Safety & Evacuation",
+q: "What should you use instead of a lift during a fire evacuation?",
+a: ["An escalator", "A window", "The stairs", "A locked door"],
+correct: 2,
+explanation: "Use safe evacuation stairs, not lifts."
+},
+{
+section: "4. Fire Safety & Evacuation",
+q: "What should you do if smoke fills a room?",
+a: ["Stand upright", "Open every door", "Use the lift", "Stay low and move towards a safe exit"],
+correct: 3,
+explanation: "Smoke rises, so staying low can reduce exposure while evacuating."
+},
+
+{
+section: "5. Everyday Hazard Prevention",
+q: "How should you store household cleaning chemicals?",
+a: ["In labelled containers away from children", "In drinking bottles", "Beside food", "In open cups"],
+correct: 0,
+explanation: "Keep chemicals labelled, sealed and away from children."
+},
+{
+section: "5. Everyday Hazard Prevention",
+q: "What should you do when you see a wet floor?",
+a: ["Run across it", "Warn others and clean or mark it safely", "Ignore it", "Pour more water"],
+correct: 1,
+explanation: "Warning people and addressing the spill helps prevent slips."
+},
+{
+section: "5. Everyday Hazard Prevention",
+q: "What should you do before using an electrical appliance?",
+a: ["Touch exposed wires", "Use it with wet hands", "Check that the cable and plug are safe", "Put it in water"],
+correct: 2,
+explanation: "Damaged cables and plugs can cause electric shock or fire."
+},
+{
+section: "5. Everyday Hazard Prevention",
+q: "Where should medicines be stored?",
+a: ["On the floor", "In a food container", "In an unlocked drawer", "In their original packaging, safely out of children's reach"],
+correct: 3,
+explanation: "Safe storage helps prevent accidental poisoning."
+},
+
+{
+section: "6. Allergies & Asthma",
+q: "What should you do if someone has a severe allergic reaction?",
+a: ["Get emergency help immediately", "Wait until tomorrow", "Give them unknown food", "Make them run"],
+correct: 0,
+explanation: "A severe allergic reaction is a medical emergency."
+},
+{
+section: "6. Allergies & Asthma",
+q: "What is a common symptom of asthma?",
+a: ["Broken bones", "Wheezing", "A toothache", "A cut finger"],
+correct: 1,
+explanation: "Wheezing is a common symptom of asthma."
+},
+{
+section: "6. Allergies & Asthma",
+q: "What should someone having an asthma attack do?",
+a: ["Lie flat and ignore it", "Run around", "Use their prescribed reliever inhaler according to their plan", "Drink cleaning chemicals"],
+correct: 2,
+explanation: "Follow the person's asthma action plan and seek emergency help if symptoms are severe or not improving."
+},
+{
+section: "6. Allergies & Asthma",
+q: "Which item may help someone with a known severe allergy?",
+a: ["A toy", "A notebook", "A ruler", "Their prescribed adrenaline auto-injector"],
+correct: 3,
+explanation: "A prescribed adrenaline auto-injector is used for severe allergic reactions."
+},
+
+{
+section: "7. Minor Injuries & Everyday First Aid",
+q: "What should you do for a small cut?",
+a: ["Clean it and cover it with a clean dressing", "Rub soil on it", "Ignore heavy bleeding", "Use dirty cloth"],
+correct: 0,
+explanation: "Clean minor cuts and cover them with a clean dressing."
+},
+{
+section: "7. Minor Injuries & Everyday First Aid",
+q: "What should you do for a minor burn?",
+a: ["Apply butter", "Cool it under cool running water for 20 minutes", "Apply toothpaste", "Put ice directly on it"],
+correct: 1,
+explanation: "Cool the burn with cool running water. Seek medical care for serious burns."
+},
+{
+section: "7. Minor Injuries & Everyday First Aid",
+q: "What is useful for a mild ankle sprain?",
+a: ["Continue intense exercise", "Ignore swelling", "Rest and protect the injured area", "Apply excessive heat immediately"],
+correct: 2,
+explanation: "Rest and protect the injured area. Seek medical advice if pain or swelling is severe."
+},
+{
+section: "7. Minor Injuries & Everyday First Aid",
+q: "What should you do for a nosebleed?",
+a: ["Tilt the head backwards", "Lie flat", "Blow the nose repeatedly", "Sit forward and pinch the soft part of the nose"],
+correct: 3,
+explanation: "Sit forward and pinch the soft part continuously for about 10 to 15 minutes."
+},
+
+{
+section: "8. Common Medical Emergencies",
+q: "Which sign may indicate a stroke?",
+a: ["Sudden face drooping or arm weakness", "A small paper cut", "A normal heartbeat", "A mild itch"],
+correct: 0,
+explanation: "Sudden face drooping, arm weakness or speech difficulty can indicate a stroke. Get emergency help."
+},
+{
+section: "8. Common Medical Emergencies",
+q: "What should you do if someone has chest pain that may be a heart attack?",
+a: ["Tell them to exercise", "Call emergency services immediately", "Give them a large meal", "Ask them to drive themselves"],
+correct: 1,
+explanation: "Possible heart attack symptoms need urgent medical attention."
+},
+{
+section: "8. Common Medical Emergencies",
+q: "What should you do if someone faints?",
+a: ["Force them to stand", "Give them food immediately", "Help them lie down safely and check their breathing", "Leave them alone"],
+correct: 2,
+explanation: "Check responsiveness and breathing, and seek medical help if needed."
+},
+{
+section: "8. Common Medical Emergencies",
+q: "Which symptom may indicate severe dehydration?",
+a: ["Normal thirst after exercise", "A small scratch", "A clean shirt", "Confusion or extreme weakness"],
+correct: 3,
+explanation: "Confusion and extreme weakness can be signs of serious dehydration."
+},
+
+{
+section: "9. Environmental Emergencies",
+q: "What should you do during a lightning storm?",
+a: ["Move indoors to a substantial building", "Stand under an isolated tree", "Hold metal objects outdoors", "Swim"],
+correct: 0,
+explanation: "A substantial enclosed building is a safer place during lightning."
+},
+{
+section: "9. Environmental Emergencies",
+q: "How can you reduce heat-related illness?",
+a: ["Wear heavy clothes in extreme heat", "Drink water and rest in a cool place", "Avoid shade", "Exercise in the hottest part of the day"],
+correct: 1,
+explanation: "Hydration, shade and rest help reduce heat-related illness."
+},
+{
+section: "9. Environmental Emergencies",
+q: "What should you do if you suspect carbon monoxide exposure?",
+a: ["Stay inside", "Light a candle", "Move into fresh air and call emergency services", "Ignore symptoms"],
+correct: 2,
+explanation: "Move to fresh air without putting yourself at risk and seek urgent help."
+},
+{
+section: "9. Environmental Emergencies",
+q: "Which place is safer during a severe storm?",
+a: ["An open field", "Beside a tall isolated tree", "On a rooftop", "Inside a sturdy building away from windows"],
+correct: 3,
+explanation: "A sturdy building provides better protection during severe weather."
+},
+
+{
+section: "10. Animal Bites & Insect Stings",
+q: "What should you do after a dog bite?",
+a: ["Wash the wound with soap and running water and seek medical assessment", "Ignore it", "Cover it with soil", "Apply unknown chemicals"],
+correct: 0,
+explanation: "Animal bites need prompt cleaning and medical assessment, including rabies risk."
+},
+{
+section: "10. Animal Bites & Insect Stings",
+q: "What should you do if a tick is attached to your skin?",
+a: ["Burn it", "Use fine-tipped tweezers to remove it carefully", "Cover it with paint", "Pull it with bare fingers"],
+correct: 1,
+explanation: "Use fine-tipped tweezers and pull steadily close to the skin."
+},
+{
+section: "10. Animal Bites & Insect Stings",
+q: "What should you do after a bee sting if breathing becomes difficult?",
+a: ["Wait several hours", "Walk around", "Seek emergency help immediately", "Apply perfume"],
+correct: 2,
+explanation: "Difficulty breathing may indicate a severe allergic reaction."
+},
+{
+section: "10. Animal Bites & Insect Stings",
+q: "What should you do after a possible rabies exposure?",
+a: ["Wait for symptoms", "Hide the wound", "Ignore the animal", "Wash the wound and seek urgent medical care"],
+correct: 3,
+explanation: "Rabies prevention is time-sensitive. Get urgent medical assessment."
+},
+
+{
+section: "11. Choking & Breathing Emergencies",
+q: "What should you do if someone is coughing strongly after food goes down the wrong way?",
+a: ["Encourage them to keep coughing", "Give them more food", "Hit them immediately", "Make them lie flat"],
+correct: 0,
+explanation: "Strong coughing can help clear an airway obstruction. Monitor the person."
+},
+{
+section: "11. Choking & Breathing Emergencies",
+q: "What is a sign of severe choking?",
+a: ["Speaking normally", "Being unable to speak or breathe", "Coughing strongly", "Laughing"],
+correct: 1,
+explanation: "Inability to speak or breathe indicates a severe airway obstruction. Get emergency help."
+},
+{
+section: "11. Choking & Breathing Emergencies",
+q: "What should you do if an adult is unresponsive and not breathing normally?",
+a: ["Give them water", "Wait for them to wake up", "Call emergency services and begin CPR if trained or guided", "Make them stand"],
+correct: 2,
+explanation: "Call emergency services and follow dispatcher instructions for CPR and an AED."
+},
+{
+section: "11. Choking & Breathing Emergencies",
+q: "What should you do if someone has difficulty breathing?",
+a: ["Make them run", "Give them unknown medicine", "Leave them alone", "Call for medical help and help them sit comfortably"],
+correct: 3,
+explanation: "Breathing difficulty can be serious. Get medical help promptly."
+},
+
+{
+section: "12. Personal & Public Health Safety",
+q: "What is an effective way to reduce the spread of germs?",
+a: ["Wash hands with soap and water", "Share dirty towels", "Avoid cleaning", "Touch your face constantly"],
+correct: 0,
+explanation: "Regular handwashing helps reduce the spread of germs."
+},
+{
+section: "12. Personal & Public Health Safety",
+q: "What should you do when coughing or sneezing?",
+a: ["Cough into another person's face", "Cover your mouth and nose with a tissue or elbow", "Share used tissues", "Avoid washing hands"],
+correct: 1,
+explanation: "Covering coughs and sneezes helps reduce the spread of respiratory germs."
+},
+{
+section: "12. Personal & Public Health Safety",
+q: "Why is clean drinking water important?",
+a: ["It changes the weather", "It makes electricity", "It helps prevent waterborne diseases", "It replaces all food"],
+correct: 2,
+explanation: "Safe water helps prevent illnesses caused by contaminated water."
+},
+{
+section: "12. Personal & Public Health Safety",
+q: "What should you do with expired medicine?",
+a: ["Give it to a child", "Mix it with food", "Sell it", "Dispose of it through an appropriate pharmacy or health facility"],
+correct: 3,
+explanation: "Ask a pharmacy or health facility about safe medicine disposal."
+},
+
+{
+section: "13. Basic First-Aid Kit Checklist",
+q: "Which item belongs in a first-aid kit?",
+a: ["Sterile gauze", "Broken glass", "Used needles", "Cleaning acid"],
+correct: 0,
+explanation: "Sterile gauze can be used to cover wounds."
+},
+{
+section: "13. Basic First-Aid Kit Checklist",
+q: "Why should a first-aid kit contain gloves?",
+a: ["For decoration", "To reduce contact with blood and body fluids", "To replace handwashing", "To treat every illness"],
+correct: 1,
+explanation: "Disposable gloves help protect the first aider and the injured person."
+},
+{
+section: "13. Basic First-Aid Kit Checklist",
+q: "What should you do with a first-aid kit?",
+a: ["Keep it outside in the rain", "Allow children to play with it", "Check supplies regularly and replace used or expired items", "Mix all medicines together"],
+correct: 2,
+explanation: "Regular checks help ensure supplies are ready when needed."
+},
+{
+section: "13. Basic First-Aid Kit Checklist",
+q: "Which item can help clean a minor wound?",
+a: ["Engine oil", "Paint", "Petrol", "Clean running water or sterile saline"],
+correct: 3,
+explanation: "Clean water or sterile saline can be used to rinse minor wounds."
+},
+
+{
+section: "14. Gender & Child Safety",
+q: "What should a child do if an adult makes them feel unsafe?",
+a: ["Tell a trusted adult", "Keep it secret forever", "Meet the adult alone", "Blame themselves"],
+correct: 0,
+explanation: "Children should tell a trusted adult and seek help."
+},
+{
+section: "14. Gender & Child Safety",
+q: "Which number can children in Kenya call for child protection assistance?",
+a: ["555", "116", "333", "777"],
+correct: 1,
+explanation: "116 is Kenya's Child Helpline."
+},
+{
+section: "14. Gender & Child Safety",
+q: "What should you do if you witness bullying?",
+a: ["Join in", "Share embarrassing pictures", "Seek help from a trusted adult or responsible authority", "Encourage the bullying"],
+correct: 2,
+explanation: "Report bullying and support the person being targeted."
+},
+{
+section: "14. Gender & Child Safety",
+q: "What should someone do if they feel unsafe at home?",
+a: ["Keep quiet", "Blame themselves", "Ignore the danger", "Seek help from a trusted adult or appropriate support service"],
+correct: 3,
+explanation: "A trusted adult or support service can help someone find safety."
+},
+
+{
+section: "15. Computer & Digital Safety",
+q: "What makes a password stronger?",
+a: ["Using a long, unique password", "Using 123456", "Sharing it publicly", "Using your name only"],
+correct: 0,
+explanation: "Long, unique passwords are harder to guess."
+},
+{
+section: "15. Computer & Digital Safety",
+q: "What should you do with a suspicious email link?",
+a: ["Click it immediately", "Avoid clicking and verify the sender", "Forward it to everyone", "Enter your password"],
+correct: 1,
+explanation: "Suspicious links may lead to scams or harmful websites."
+},
+{
+section: "15. Computer & Digital Safety",
+q: "Why should you update computer software?",
+a: ["To delete every file", "To make the screen dirty", "To fix problems and improve security", "To share passwords"],
+correct: 2,
+explanation: "Updates often fix security weaknesses and software problems."
+},
+{
+section: "15. Computer & Digital Safety",
+q: "What should you do if someone is cyberbullying you?",
+a: ["Share your password", "Send threats back", "Give them your personal details", "Save evidence, block them and report the behaviour"],
+correct: 3,
+explanation: "Keep evidence, use reporting tools and seek help from a trusted adult."
+}
+
+];
+
+var answered = {};
+var submitted = false;
+
+function displayQuiz() {
+    var quiz = document.getElementById("quiz");
+    quiz.innerHTML = "";
+
+    var currentSection = "";
+
+    for (var i = 0; i < questions.length; i++) {
+
+        if (questions[i].section !== currentSection) {
+            currentSection = questions[i].section;
+
+            var heading = document.createElement("h2");
+            heading.className = "section-title";
+            heading.textContent = currentSection;
+            quiz.appendChild(heading);
+        }
+
+        var card = document.createElement("div");
+        card.className = "question";
+        card.id = "question" + i;
+
+        var title = document.createElement("h3");
+        title.textContent = "Question " + (i + 1) + ": " + questions[i].q;
+        card.appendChild(title);
+
+        for (var j = 0; j < questions[i].a.length; j++) {
+
+            var label = document.createElement("label");
+            label.className = "option";
+            label.id = "option" + i + "_" + j;
+
+            var radio = document.createElement("input");
+            radio.type = "radio";
+            radio.name = "question" + i;
+            radio.value = j;
+            radio.disabled = submitted;
+
+            if (answered[i] == j) {
+                radio.checked = true;
+            }
+
+            radio.onchange = function(questionIndex, answerIndex) {
+                return function() {
+                    if (!submitted) {
+                        answered[questionIndex] = answerIndex;
+                        updateProgress();
+                    }
+                };
+            }(i, j);
+
+            label.appendChild(radio);
+            label.appendChild(document.createTextNode(questions[i].a[j]));
+            card.appendChild(label);
+        }
+
+        var feedback = document.createElement("p");
+        feedback.className = "feedback";
+        feedback.id = "feedback" + i;
+        card.appendChild(feedback);
+
+        quiz.appendChild(card);
+    }
+
+    updateProgress();
+}
+
+function updateProgress() {
+    var count = Object.keys(answered).length;
+
+    document.getElementById("progressText").textContent =
+        count + " of " + questions.length + " questions answered";
+
+    document.getElementById("progressBar").style.width =
+        (count / questions.length * 100) + "%";
+}
+
+function submitQuiz() {
+    if (submitted) {
+        return;
+    }
+
+    var answeredCount = Object.keys(answered).length;
+
+    if (answeredCount < questions.length) {
+        if (!confirm("You have unanswered questions. Do you still want to submit?")) {
+            return;
+        }
+    }
+
+    submitted = true;
+
+    var total = 0;
+    var sectionScores = {};
+
+    for (var i = 0; i < questions.length; i++) {
+
+        var section = questions[i].section;
+
+        if (!sectionScores[section]) {
+            sectionScores[section] = {
+                correct: 0,
+                total: 0
+            };
+        }
+
+        sectionScores[section].total++;
+
+        var correctOption = questions[i].correct;
+        var selectedOption = answered[i];
+
+        var correctLabel = document.getElementById(
+            "option" + i + "_" + correctOption
+        );
+
+        correctLabel.classList.add("correct");
+
+        if (selectedOption == correctOption) {
+            total++;
+            sectionScores[section].correct++;
+        } else if (selectedOption !== undefined) {
+            document.getElementById(
+                "option" + i + "_" + selectedOption
+            ).classList.add("wrong");
+        }
+
+        document.getElementById("feedback" + i).textContent =
+            selectedOption == correctOption
+            ? "Correct! " + questions[i].explanation
+            : "Correct answer: " + questions[i].a[correctOption] +
+              ". " + questions[i].explanation;
+    }
+
+    var percentage = Math.round(total / questions.length * 100);
+
+    document.getElementById("score").textContent =
+        total + " / " + questions.length;
+
+    document.getElementById("percentage").textContent =
+        percentage + "%";
+
+    var message = "";
+
+    if (percentage >= 80) {
+        message = "Excellent work! You have a strong understanding of safety.";
+    } else if (percentage >= 60) {
+        message = "Good effort! Keep learning and improving.";
+    } else {
+        message = "Keep practising! Review the safety guides and try again.";
+    }
+
+    document.getElementById("message").textContent = message;
+
+    var sectionHTML = "";
+
+    for (var name in sectionScores) {
+        sectionHTML +=
+            '<div class="section-result"><strong>' +
+            name + '</strong><br>' +
+            sectionScores[name].correct + " / " +
+            sectionScores[name].total + " correct</div>";
+    }
+
+    document.getElementById("sectionResults").innerHTML = sectionHTML;
+
+    document.getElementById("result").style.display = "block";
+    document.getElementById("submitButton").disabled = true;
+
+    document.getElementById("result").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function restartQuiz() {
+    if (submitted || Object.keys(answered).length > 0) {
+        if (!confirm("Are you sure you want to restart the quiz?")) {
+            return;
+        }
+    }
+
+    answered = {};
+    submitted = false;
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("submitButton").disabled = false;
+
+    displayQuiz();
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+displayQuiz();
+</script>
+
+</body>
+</html>

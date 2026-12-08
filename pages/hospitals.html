@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <link rel="icon" href="../img1.png" type="image/x-icon">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="HarakaAid..png">
+    <title>HarakaAid Kenya - Quick Help, Safer Lives</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f2f5f7;
+            color: #292929;
+        }
+
+        header {
+            background: #b30000;
+            color: white;
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 30px;
+        }
+
+        header p {
+            margin: 10px 0;
+        }
+
+        .emergency-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .emergency-buttons a {
+            background: white;
+            color: #b30000;
+            padding: 14px 25px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
+
+        .emergency-buttons a:hover {
+            background: #ffe0e0;
+        }
+
+        nav {
+            background: #292929;
+            padding: 15px;
+            text-align: center;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 10px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #ffcccc;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 25px auto;
+        }
+
+        .search-area {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .search-area input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        .section-title {
+            color: #b30000;
+            border-bottom: 3px solid #b30000;
+            padding-bottom: 10px;
+            margin-top: 35px;
+        }
+
+        .card {
+            background: white;
+            margin: 12px 0;
+            border-radius: 9px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+        }
+
+        summary {
+            padding: 17px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        summary:hover {
+            background: #fff0f0;
+        }
+
+        .card-content {
+            padding: 15px;
+        }
+
+        .do-box {
+            background: #d9f5df;
+            border-left: 5px solid #218838;
+            padding: 15px;
+            border-radius: 5px;
+            line-height: 1.7;
+        }
+
+        .do-box p {
+            margin: 5px 0;
+        }
+
+        .call-button {
+            display: inline-block;
+            background: #b30000;
+            color: white;
+            padding: 11px 18px;
+            margin-top: 12px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .call-button:hover {
+            background: #800000;
+        }
+
+        .filter-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 20px 0;
+        }
+
+        .filter-buttons button {
+            background: #292929;
+            color: white;
+            border: none;
+            padding: 12px 17px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .filter-buttons button:hover,
+        .filter-buttons button.active {
+            background: #b30000;
+        }
+
+        .count {
+            color: #555;
+            margin: 15px 0;
+        }
+
+        .no-results {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            display: none;
+        }
+
+        .notice {
+            background: #fff3cd;
+            border-left: 5px solid #e0a800;
+            padding: 14px;
+            margin: 20px 0;
+            border-radius: 5px;
+            line-height: 1.6;
+        }
+
+        .county-search {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .county-search h3 {
+            margin-top: 0;
+            color: #b30000;
+        }
+
+        .county-search input {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ccc;
+            border-radius: 7px;
+            font-size: 16px;
+        }
+
+        footer {
+            background: #292929;
+            color: white;
+            text-align: center;
+            padding: 25px;
+            margin-top: 40px;
+            line-height: 1.7;
+        }
+
+        footer a {
+            color: #ffcccc;
+        }
+
+        @media (max-width: 600px) {
+
+            header h1 {
+                font-size: 23px;
+            }
+
+            .emergency-buttons {
+                gap: 8px;
+            }
+
+            .emergency-buttons a {
+                padding: 12px 17px;
+                font-size: 19px;
+            }
+
+            nav a {
+                display: inline-block;
+                margin: 7px;
+            }
+
+            .container {
+                width: 94%;
+            }
+
+            summary {
+                font-size: 14px;
+            }
+
+            .filter-buttons button {
+                width: 100%;
+            }
+        }
+
+        .home-btn {
+            display: inline-block;
+            background-color: #d71920;
+            color: white;
+            padding: 12px 22px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+            margin: 10px;
+        }
+
+        .hospital-btn:hover {
+            background-color: #278a19;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <a class="button" href="../index.html">🏠 Home</a>
+
+        <a href="../index.html" class="home-btn">
+           🏠 Go back to home
+        </a>
+
+        <h1>HarakaAid Kenya</h1>
+        <p>Quick Help, Safer Lives</p>
+        <p>Your offline emergency and hospital directory</p>
+
+        <div class="emergency-buttons">
+            <a href="tel:999">999</a>
+            <a href="tel:1199">1199</a>
+            <a href="tel:112">112</a>
+        </div>
+
+    </header>
+
+    <nav>
+        <a href="#hotlines">Emergency Hotlines</a>
+        <a href="#hospitals">Hospitals</a>
+    </nav>
+
+    <div class="container">
+
+        <div class="search-area">
+
+            <h2>Find Emergency Help</h2>
+
+            <input type="text" id="searchInput" placeholder="Search emergency services, hospitals or counties..."
+                oninput="searchEverything()">
+
+            <p id="searchCount" class="count"></p>
+
+        </div>
+
+        <div class="notice">
+            <strong>Important emergency reminder:</strong>
+            For immediate emergencies, call 999 or 112.
+            Kenya Red Cross can be reached on 1199.
+            Share your exact location with the emergency operator.
+            This application does not replace professional emergency services.
+        </div>
+
+        <section id="hotlines">
+
+            <h2 class="section-title">
+                1. Local Kenya SOS & Emergency Hotlines
+            </h2>
+
+            <div id="hotlineList"></div>
+
+            <div id="hotlineEmpty" class="no-results">
+                No emergency services found.
+            </div>
+
+        </section>
+
+        <section id="hospitals">
+
+            <h2 class="section-title">
+                2. Major Hospitals Across Kenya
+            </h2>
+
+            <p>
+                Find hospitals in any of Kenya's 47 counties.
+                You can search by county or hospital name.
+            </p>
+
+            <div class="county-search">
+
+                <h3>Find Hospitals in Your County</h3>
+
+                <input type="text" id="countySearch" list="countyOptions" placeholder="Type or select your county..."
+                    oninput="searchCounty()">
+
+                <datalist id="countyOptions">
+
+                    <option value="Baringo">
+                    <option value="Bomet">
+                    <option value="Bungoma">
+                    <option value="Busia">
+                    <option value="Elgeyo Marakwet">
+                    <option value="Embu">
+                    <option value="Garissa">
+                    <option value="Homa Bay">
+                    <option value="Isiolo">
+                    <option value="Kajiado">
+                    <option value="Kakamega">
+                    <option value="Kericho">
+                    <option value="Kiambu">
+                    <option value="Kilifi">
+                    <option value="Kirinyaga">
+                    <option value="Kisii">
+                    <option value="Kisumu">
+                    <option value="Kitui">
+                    <option value="Kwale">
+                    <option value="Laikipia">
+                    <option value="Lamu">
+                    <option value="Machakos">
+                    <option value="Makueni">
+                    <option value="Mandera">
+                    <option value="Marsabit">
+                    <option value="Meru">
+                    <option value="Migori">
+                    <option value="Mombasa">
+                    <option value="Murang'a">
+                    <option value="Nairobi">
+                    <option value="Nakuru">
+                    <option value="Nandi">
+                    <option value="Narok">
+                    <option value="Nyamira">
+                    <option value="Nyandarua">
+                    <option value="Nyeri">
+                    <option value="Samburu">
+                    <option value="Siaya">
+                    <option value="Taita Taveta">
+                    <option value="Tana River">
+                    <option value="Tharaka Nithi">
+                    <option value="Trans Nzoia">
+                    <option value="Turkana">
+                    <option value="Uasin Gishu">
+                    <option value="Vihiga">
+                    <option value="Wajir">
+                    <option value="West Pokot">
+
+                </datalist>
+
+                <button class="call-button" onclick="clearCounty()">
+                    Show All Counties
+                </button>
+
+            </div>
+
+            <div class="filter-buttons">
+
+                <button class="active" onclick="filterHospitals('All Hospitals', this)">
+                    All Hospitals
+                </button>
+
+                <button onclick="filterHospitals('National Referral', this)">
+                    National Referral
+                </button>
+
+                <button onclick="filterHospitals('County Referral', this)">
+                    County Referral
+                </button>
+
+                <button onclick="filterHospitals('Private & Mission', this)">
+                    Private & Mission
+                </button>
+
+            </div>
+
+            <p id="hospitalCount" class="count"></p>
+
+            <div id="hospitalList"></div>
+
+            <div id="hospitalEmpty" class="no-results">
+                No hospitals found. Try another county or search.
+            </div>
+
+        </section>
+
+    </div>
+
+    <footer>
+
+        <h2>HarakaAid Kenya</h2>
+
+        <p>Quick Help, Safer Lives</p>
+
+        <p>Designed to make emergency information easier to access.</p>
+
+        <p>Works offline using information stored in this HTML file.</p>
+
+        <p>Hospital information should be verified before travelling.</p>
+
+        <p>
+            Official facility directory:
+            <a href="https://nhfr.dha.go.ke/" target="_blank">
+                Kenya National Health Facility Registry
+            </a>
+        </p>
+
+        <p>&copy; 2026 HarakaAid Kenya</p>
+
+    </footer>
+
+    <script>
+
+        var hotlines = [
+
+            {
+                name: "National Emergency - Police",
+                number: "999",
+                category: "Police Emergency",
+                description: "Contact emergency services for police assistance."
+            },
+
+            {
+                name: "National Emergency - General",
+                number: "112",
+                category: "General Emergency",
+                description: "National emergency number for urgent assistance."
+            },
+
+            {
+                name: "Kenya Red Cross",
+                number: "1199",
+                category: "Disaster and Emergency",
+                description: "Contact Kenya Red Cross for emergency disaster response and assistance."
+            },
+
+            {
+                name: "St John Ambulance Kenya",
+                number: "0721225285",
+                category: "Ambulance",
+                description: "Ambulance assistance. Confirm the current contact number before relying on it."
+            },
+
+            {
+                name: "Gender Based Violence Helpline",
+                number: "1195",
+                category: "GBV Support",
+                description: "Contact the GBV support helpline for assistance and support."
+            },
+
+            {
+                name: "Childline Kenya",
+                number: "116",
+                category: "Child Protection",
+                description: "National child helpline for children who need protection or assistance."
+            },
+
+            {
+                name: "Kenya Power Emergency",
+                number: "97771",
+                category: "Electrical Emergency",
+                description: "Report dangerous electrical incidents and power emergencies to Kenya Power."
+            }
+
+        ];
+
+        var hospitals = [
+
+            {
+                name: "Kenyatta National Hospital (KNH)",
+                county: "Nairobi",
+                category: "National Referral",
+                description: "Major national referral and teaching hospital."
+            },
+
+            {
+                name: "Moi Teaching and Referral Hospital (MTRH)",
+                county: "Uasin Gishu",
+                category: "National Referral",
+                description: "Major teaching and referral hospital serving Western Kenya and other regions."
+            },
+
+            {
+                name: "Kenyatta University Teaching, Referral and Research Hospital (KUTRRH)",
+                county: "Kiambu",
+                category: "National Referral",
+                description: "Teaching, referral and research hospital."
+            },
+
+            {
+                name: "Jaramogi Oginga Odinga Teaching and Referral Hospital",
+                county: "Kisumu",
+                category: "National Referral",
+                description: "Major teaching and referral hospital serving the Lake Victoria region."
+            },
+
+            {
+                name: "Kisii Teaching and Referral Hospital",
+                county: "Kisii",
+                category: "National Referral",
+                description: "Teaching and referral hospital providing specialised healthcare."
+            },
+
+            {
+                name: "Aga Khan University Hospital",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Private teaching hospital providing specialised medical services."
+            },
+
+            {
+                name: "The Nairobi Hospital",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Private hospital offering medical and surgical services."
+            },
+
+            {
+                name: "MP Shah Hospital",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Private hospital offering specialist medical services."
+            },
+
+            {
+                name: "Mater Misericordiae Hospital",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Mission hospital providing medical and specialist healthcare."
+            },
+
+            {
+                name: "AIC Kijabe Hospital",
+                county: "Kiambu",
+                category: "Private & Mission",
+                description: "Mission hospital known for specialist care, surgery and training."
+            },
+
+            {
+                name: "Tenwek Hospital",
+                county: "Bomet",
+                category: "Private & Mission",
+                description: "Mission teaching and referral hospital."
+            },
+
+            {
+                name: "Gertrude's Children's Hospital",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Specialised children's healthcare facility."
+            },
+
+            {
+                name: "Nairobi Women's Hospital",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Private healthcare provider offering maternity and general medical services."
+            },
+
+            {
+                name: "Tabaka Mission Hospital",
+                county: "Kisii",
+                category: "Private & Mission",
+                description: "Faith-based hospital providing medical services."
+            },
+
+            {
+                name: "Kapsowar Mission Hospital",
+                county: "Elgeyo Marakwet",
+                category: "Private & Mission",
+                description: "Mission hospital providing general and specialist healthcare."
+            },
+
+            {
+                name: "Avenue Healthcare",
+                county: "Nairobi",
+                category: "Private & Mission",
+                description: "Private healthcare provider."
+            },
+
+            {
+                name: "Kabarnet County Referral Hospital",
+                county: "Baringo",
+                category: "County Referral",
+                description: "Public referral facility serving Baringo County."
+            },
+
+            {
+                name: "Longisa County Referral Hospital",
+                county: "Bomet",
+                category: "County Referral",
+                description: "Public referral facility serving Bomet County."
+            },
+
+            {
+                name: "Bungoma County Referral Hospital",
+                county: "Bungoma",
+                category: "County Referral",
+                description: "Public referral facility serving Bungoma County."
+            },
+
+            {
+                name: "Busia County Referral Hospital",
+                county: "Busia",
+                category: "County Referral",
+                description: "Public referral facility serving Busia County."
+            },
+
+            {
+                name: "Iten County Referral Hospital",
+                county: "Elgeyo Marakwet",
+                category: "County Referral",
+                description: "Public referral facility serving Elgeyo Marakwet County."
+            },
+
+            {
+                name: "Embu Level 5 Hospital",
+                county: "Embu",
+                category: "County Referral",
+                description: "Major public referral hospital serving Embu County."
+            },
+
+            {
+                name: "Garissa County Referral Hospital",
+                county: "Garissa",
+                category: "County Referral",
+                description: "Public referral facility serving Garissa County."
+            },
+
+            {
+                name: "Homa Bay County Teaching and Referral Hospital",
+                county: "Homa Bay",
+                category: "County Referral",
+                description: "Public teaching and referral facility serving Homa Bay County."
+            },
+
+            {
+                name: "Isiolo County Referral Hospital",
+                county: "Isiolo",
+                category: "County Referral",
+                description: "Public referral hospital serving Isiolo County."
+            },
+
+            {
+                name: "Kajiado County Referral Hospital",
+                county: "Kajiado",
+                category: "County Referral",
+                description: "Public referral facility serving Kajiado County."
+            },
+
+            {
+                name: "Kakamega County General Teaching and Referral Hospital",
+                county: "Kakamega",
+                category: "County Referral",
+                description: "Major public teaching and referral hospital."
+            },
+
+            {
+                name: "Kericho County Referral Hospital",
+                county: "Kericho",
+                category: "County Referral",
+                description: "Public referral facility serving Kericho County."
+            },
+
+            {
+                name: "Kiambu Level 5 Hospital",
+                county: "Kiambu",
+                category: "County Referral",
+                description: "Public referral hospital serving Kiambu County."
+            },
+
+            {
+                name: "Kilifi County Referral Hospital",
+                county: "Kilifi",
+                category: "County Referral",
+                description: "Public referral hospital serving Kilifi County."
+            },
+
+            {
+                name: "Kerugoya County Referral Hospital",
+                county: "Kirinyaga",
+                category: "County Referral",
+                description: "Public referral facility serving Kirinyaga County."
+            },
+
+            {
+                name: "Kisii County Referral Hospital",
+                county: "Kisii",
+                category: "County Referral",
+                description: "Public county hospital serving Kisii County."
+            },
+
+            {
+                name: "Kisumu County Referral Hospital",
+                county: "Kisumu",
+                category: "County Referral",
+                description: "Public county hospital serving Kisumu County."
+            },
+
+            {
+                name: "Kitui County Referral Hospital",
+                county: "Kitui",
+                category: "County Referral",
+                description: "Public referral facility serving Kitui County."
+            },
+
+            {
+                name: "Msambweni County Referral Hospital",
+                county: "Kwale",
+                category: "County Referral",
+                description: "Public referral hospital serving Kwale County."
+            },
+
+            {
+                name: "Nanyuki Teaching and Referral Hospital",
+                county: "Laikipia",
+                category: "County Referral",
+                description: "Public referral hospital serving Laikipia County."
+            },
+
+            {
+                name: "King Fahad County Referral Hospital",
+                county: "Lamu",
+                category: "County Referral",
+                description: "Public referral facility serving Lamu County."
+            },
+
+            {
+                name: "Machakos Level 5 Hospital",
+                county: "Machakos",
+                category: "County Referral",
+                description: "Major public referral hospital serving Machakos County."
+            },
+
+            {
+                name: "Makueni County Referral Hospital",
+                county: "Makueni",
+                category: "County Referral",
+                description: "Public referral facility serving Makueni County."
+            },
+
+            {
+                name: "Mandera County Referral Hospital",
+                county: "Mandera",
+                category: "County Referral",
+                description: "Public referral hospital serving Mandera County."
+            },
+
+            {
+                name: "Marsabit County Referral Hospital",
+                county: "Marsabit",
+                category: "County Referral",
+                description: "Public referral facility serving Marsabit County."
+            },
+
+            {
+                name: "Meru Teaching and Referral Hospital",
+                county: "Meru",
+                category: "County Referral",
+                description: "Major referral hospital serving Meru County."
+            },
+
+            {
+                name: "Migori County Referral Hospital",
+                county: "Migori",
+                category: "County Referral",
+                description: "Public referral hospital serving Migori County."
+            },
+
+            {
+                name: "Coast General Teaching and Referral Hospital",
+                county: "Mombasa",
+                category: "County Referral",
+                description: "Major public teaching and referral hospital serving the coastal region."
+            },
+
+            {
+                name: "Mama Lucy Kibaki Hospital",
+                county: "Nairobi",
+                category: "County Referral",
+                description: "Public hospital serving Nairobi's eastern region."
+            },
+
+            {
+                name: "Murang'a County Referral Hospital",
+                county: "Murang'a",
+                category: "County Referral",
+                description: "Public referral hospital serving Murang'a County."
+            },
+
+            {
+                name: "Nakuru County Teaching and Referral Hospital",
+                county: "Nakuru",
+                category: "County Referral",
+                description: "Major public referral hospital serving Nakuru County."
+            },
+
+            {
+                name: "Kapsabet County Referral Hospital",
+                county: "Nandi",
+                category: "County Referral",
+                description: "Public referral facility serving Nandi County."
+            },
+
+            {
+                name: "Narok County Referral Hospital",
+                county: "Narok",
+                category: "County Referral",
+                description: "Public referral facility serving Narok County."
+            },
+
+            {
+                name: "Nyamira County Referral Hospital",
+                county: "Nyamira",
+                category: "County Referral",
+                description: "Public referral facility serving Nyamira County."
+            },
+
+            {
+                name: "JM Kariuki Memorial County Referral Hospital",
+                county: "Nyandarua",
+                category: "County Referral",
+                description: "Public referral hospital serving Nyandarua County."
+            },
+
+            {
+                name: "Nyeri County Referral Hospital",
+                county: "Nyeri",
+                category: "County Referral",
+                description: "Public referral hospital serving Nyeri County."
+            },
+
+            {
+                name: "Maralal County Referral Hospital",
+                county: "Samburu",
+                category: "County Referral",
+                description: "Public referral facility serving Samburu County."
+            },
+
+            {
+                name: "Siaya County Referral Hospital",
+                county: "Siaya",
+                category: "County Referral",
+                description: "Public referral hospital serving Siaya County."
+            },
+
+            {
+                name: "Moi County Referral Hospital",
+                county: "Taita Taveta",
+                category: "County Referral",
+                description: "Public referral facility serving Taita Taveta County."
+            },
+
+            {
+                name: "Hola County Referral Hospital",
+                county: "Tana River",
+                category: "County Referral",
+                description: "Public referral hospital serving Tana River County."
+            },
+
+            {
+                name: "Chuka County Referral Hospital",
+                county: "Tharaka Nithi",
+                category: "County Referral",
+                description: "Public referral facility serving Tharaka Nithi County."
+            },
+
+            {
+                name: "Kitale County Referral Hospital",
+                county: "Trans Nzoia",
+                category: "County Referral",
+                description: "Public referral hospital serving Trans Nzoia County."
+            },
+
+            {
+                name: "Lodwar County Referral Hospital",
+                county: "Turkana",
+                category: "County Referral",
+                description: "Public referral hospital serving Turkana County."
+            },
+
+            {
+                name: "Uasin Gishu County Hospital",
+                county: "Uasin Gishu",
+                category: "County Referral",
+                description: "Public county healthcare facility serving Uasin Gishu."
+            },
+
+            {
+                name: "Vihiga County Referral Hospital",
+                county: "Vihiga",
+                category: "County Referral",
+                description: "Public referral facility serving Vihiga County."
+            },
+
+            {
+                name: "Wajir County Referral Hospital",
+                county: "Wajir",
+                category: "County Referral",
+                description: "Public referral hospital serving Wajir County."
+            },
+
+            {
+                name: "Kapenguria County Referral Hospital",
+                county: "West Pokot",
+                category: "County Referral",
+                description: "Public referral facility serving West Pokot County."
+            }
+
+        ];
+
+        var currentFilter = "All Hospitals";
+        var selectedCounty = "";
+
+        function displayHotlines() {
+
+            var list = document.getElementById("hotlineList");
+
+            list.innerHTML = "";
+
+            for (var i = 0; i < hotlines.length; i++) {
+
+                var item = hotlines[i];
+
+                var card = document.createElement("details");
+
+                card.className = "card";
+
+                card.setAttribute(
+                    "data-search",
+                    (
+                        item.name + " " +
+                        item.number + " " +
+                        item.category + " " +
+                        item.description
+                    ).toLowerCase()
+                );
+
+                card.innerHTML =
+
+                    "<summary>" + item.name + " - " + item.number + "</summary>" +
+
+                    "<div class='card-content'>" +
+
+                    "<div class='do-box'>" +
+
+                    "<p><strong>Service:</strong> " + item.category + "</p>" +
+
+                    "<p><strong>Information:</strong> " + item.description + "</p>" +
+
+                    "<p><strong>Emergency Number:</strong> " + item.number + "</p>" +
+
+                    "<a class='call-button' href='tel:" + item.number + "'>" +
+
+                    "Call " + item.number +
+
+                    "</a>" +
+
+                    "</div>" +
+
+                    "</div>";
+
+                list.appendChild(card);
+
+            }
+
+        }
+
+        function displayHospitals() {
+
+            var list = document.getElementById("hospitalList");
+
+            list.innerHTML = "";
+
+            var total = 0;
+
+            for (var i = 0; i < hospitals.length; i++) {
+
+                var item = hospitals[i];
+
+                var matchesCategory =
+                    currentFilter === "All Hospitals" ||
+                    item.category === currentFilter;
+
+                var matchesCounty =
+                    selectedCounty === "" ||
+                    item.county.toLowerCase().indexOf(selectedCounty) !== -1;
+
+                if (matchesCategory && matchesCounty) {
+
+                    total++;
+
+                    var card = document.createElement("details");
+
+                    card.className = "card";
+
+                    card.setAttribute(
+                        "data-search",
+                        (
+                            item.name + " " +
+                            item.county + " " +
+                            item.category + " " +
+                            item.description
+                        ).toLowerCase()
+                    );
+
+                    card.innerHTML =
+
+                        "<summary>" + item.name + "</summary>" +
+
+                        "<div class='card-content'>" +
+
+                        "<div class='do-box'>" +
+
+                        "<p><strong>County:</strong> " + item.county + "</p>" +
+
+                        "<p><strong>Category:</strong> " + item.category + "</p>" +
+
+                        "<p><strong>Information:</strong> " + item.description + "</p>" +
+
+                        "<p><strong>Emergency assistance:</strong> Call the national emergency service if urgent help is required.</p>" +
+
+                        "<a class='call-button' href='tel:999'>Call Emergency 999</a>" +
+
+                        "</div>" +
+
+                        "</div>";
+
+                    list.appendChild(card);
+
+                }
+
+            }
+
+            document.getElementById("hospitalCount").innerHTML =
+                "Showing " + total + " hospitals";
+
+            searchEverything();
+
+        }
+
+        function searchCounty() {
+
+            selectedCounty = document.getElementById("countySearch").value.toLowerCase().trim();
+
+            displayHospitals();
+
+        }
+
+        function clearCounty() {
+
+            selectedCounty = "";
+
+            document.getElementById("countySearch").value = "";
+
+            displayHospitals();
+
+        }
+
+        function filterHospitals(category, button) {
+
+            currentFilter = category;
+
+            var buttons = document.querySelectorAll(".filter-buttons button");
+
+            for (var i = 0; i < buttons.length; i++) {
+
+                buttons[i].classList.remove("active");
+
+            }
+
+            button.classList.add("active");
+
+            displayHospitals();
+
+        }
+
+        function searchEverything() {
+
+            var searchText = document.getElementById("searchInput").value.toLowerCase().trim();
+
+            var hotlineCards = document.querySelectorAll("#hotlineList .card");
+
+            var hospitalCards = document.querySelectorAll("#hospitalList .card");
+
+            var hotlineFound = 0;
+
+            var hospitalFound = 0;
+
+            for (var i = 0; i < hotlineCards.length; i++) {
+
+                var text = hotlineCards[i].getAttribute("data-search");
+
+                if (text.indexOf(searchText) !== -1) {
+
+                    hotlineCards[i].style.display = "block";
+
+                    hotlineFound++;
+
+                } else {
+
+                    hotlineCards[i].style.display = "none";
+
+                }
+
+            }
+
+            for (var i = 0; i < hospitalCards.length; i++) {
+
+                var hospitalText = hospitalCards[i].getAttribute("data-search");
+
+                if (hospitalText.indexOf(searchText) !== -1) {
+
+                    hospitalCards[i].style.display = "block";
+
+                    hospitalFound++;
+
+                } else {
+
+                    hospitalCards[i].style.display = "none";
+
+                }
+
+            }
+
+            document.getElementById("hotlineEmpty").style.display =
+                hotlineFound === 0 ? "block" : "none";
+
+            document.getElementById("hospitalEmpty").style.display =
+                hospitalFound === 0 ? "block" : "none";
+
+            document.getElementById("searchCount").innerHTML =
+                "Found " + hotlineFound + " emergency services and " +
+                hospitalFound + " hospitals.";
+
+        }
+
+        displayHotlines();
+
+        displayHospitals();
+
+    </script>
+
+</body>
+
+</html>
